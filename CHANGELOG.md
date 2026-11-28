@@ -18,8 +18,10 @@ First public release.
 - Conversion and curation tools: `gr00t-lance-convert`, `gr00t-lance-attach`, `gr00t-lance-curate`, `gr00t-lance-vector-curate`, `gr00t-spot-bench`.
 - Result files for every published number under `results/`, `scripts/make_readme_results.py` (writes `docs/RESULTS.md`; CI checks it is current) and `scripts/make_readme_figures.py` (redraws the README figures).
 - Docs: `README.md` / `README_ZH.md`, `docs/LIMITATIONS.md` / `docs/LIMITATIONS_ZH.md`, `docs/RESULTS.md`, `docs/BENCHMARKS.md`, `docs/FAQ.md`, `docs/ROADMAP.md`, `docs/turbo-kernels.md`, `docs/vector-curation.md`; project files `CONTRIBUTING.md`, `CITATION.cff`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `NOTICE`, issue and PR templates, `requirements/ci-standalone.txt`, `docker/Dockerfile`.
+- GitHub Actions workflow (`publish.yml`) to publish releases to PyPI with Trusted Publishing (OIDC, no API tokens).
 
 ### Notes
-- `pip install -e .` installs only `torch` and `numpy`. The data layer needs the `[lance]`, `[s3]`, `[gcs]` or `[cloud]` extra.
+- `pip install gr00t-bonsai` (or `pip install -e .`) installs only `torch` and `numpy`. The data layer needs the `[lance]`, `[s3]`, `[gcs]` or `[cloud]` extra. Those extras depend on `lancedb>=0.42.0b26`, a prerelease, so `pip install` needs `--pre`.
+- README and README_ZH image and documentation links use absolute GitHub URLs so they render on PyPI.
 - The package was developed as `gr00t_lancedb`. `import gr00t_lancedb` still works through a shim that re-exports `gr00t_bonsai` and emits a `DeprecationWarning`, and on-disk metadata keys such as `gr00t_lancedb.embedding` are unchanged.
 - The GPU results were produced with a pre-release revision; see `docs/BENCHMARKS.md` for what differs.
