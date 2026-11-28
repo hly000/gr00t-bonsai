@@ -8,15 +8,15 @@ NVIDIA recommends 40 GB+ to fine-tune GR00T N1.7: the default recipe peaks at **
 This repo runs it in **18 GB** on an RTX 4090, at the same batch of 32.
 
 <p>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="License: Apache-2.0"></a>
+  <a href="https://github.com/hly000/gr00t-bonsai/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="License: Apache-2.0"></a>
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB.svg" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/PyTorch-tested%20on%202.8%20%2F%202.9-EE4C2C.svg" alt="PyTorch: tested on 2.8 and 2.9">
   <a href="https://github.com/hly000/gr00t-bonsai/actions/workflows/tests.yml"><img src="https://github.com/hly000/gr00t-bonsai/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
 </p>
 
-**English** · [简体中文](README_ZH.md) · [Results](docs/RESULTS.md) · [Benchmarks](docs/BENCHMARKS.md) · [Limitations](docs/LIMITATIONS.md) · [FAQ](docs/FAQ.md)
+**English** · [简体中文](https://github.com/hly000/gr00t-bonsai/blob/main/README_ZH.md) · [Results](https://github.com/hly000/gr00t-bonsai/blob/main/docs/RESULTS.md) · [Benchmarks](https://github.com/hly000/gr00t-bonsai/blob/main/docs/BENCHMARKS.md) · [Limitations](https://github.com/hly000/gr00t-bonsai/blob/main/docs/LIMITATIONS.md) · [FAQ](https://github.com/hly000/gr00t-bonsai/blob/main/docs/FAQ.md)
 
-<img src="docs/assets/fig1_hero_summary.png" width="860" alt="Peak GPU memory (stock 37.0 and 39.2 GiB, this repo 18.2 and 20.6 GiB) and LIBERO-10 success after 3,000 steps (72.3 vs 72.0 with one noise draw, 83.0 vs 83.7 with two), stock on an A100 and this repo on an RTX 4090">
+<img src="https://raw.githubusercontent.com/hly000/gr00t-bonsai/main/docs/assets/fig1_hero_summary.png" width="860" alt="Peak GPU memory (stock 37.0 and 39.2 GiB, this repo 18.2 and 20.6 GiB) and LIBERO-10 success after 3,000 steps (72.3 vs 72.0 with one noise draw, 83.0 vs 83.7 with two), stock on an A100 and this repo on an RTX 4090">
 
 </div>
 
@@ -28,7 +28,7 @@ This repo runs it in **18 GB** on an RTX 4090, at the same batch of 32.
 | Weights + gradients + optimizer state | 16 bytes/param | 7.07 bytes/param (`FlashAdamW-24`: 7.14) |
 | Batches a preempted run sees after resuming | 0/50 match the uninterrupted run | 50/50 match |
 
-**The claim is memory, not accuracy.** In these runs the 24 GB recipe scored the same as stock, not better. Each score is 100 episodes (10 per task, about ±9 points), stock was evaluated on an A100 and this repo on an RTX 4090, and three seeds cannot rule out a gap under about 10 points. "Stock" means upstream's trainer with fp32 AdamW, started through this repo's launcher on the same dataset. Memory is in GiB as `nvidia-smi` reports it. Every number comes from a file in [`results/`](results/): see the [results ledger](docs/RESULTS.md) and the [limitations](docs/LIMITATIONS.md).
+**The claim is memory, not accuracy.** In these runs the 24 GB recipe scored the same as stock, not better. Each score is 100 episodes (10 per task, about ±9 points), stock was evaluated on an A100 and this repo on an RTX 4090, and three seeds cannot rule out a gap under about 10 points. "Stock" means upstream's trainer with fp32 AdamW, started through this repo's launcher on the same dataset. Memory is in GiB as `nvidia-smi` reports it. Every number comes from a file in [`results/`](https://github.com/hly000/gr00t-bonsai/tree/main/results): see the [results ledger](https://github.com/hly000/gr00t-bonsai/blob/main/docs/RESULTS.md) and the [limitations](https://github.com/hly000/gr00t-bonsai/blob/main/docs/LIMITATIONS.md).
 
 ## What is new here, and what is not
 
@@ -40,6 +40,9 @@ This repo runs it in **18 GB** on an RTX 4090, at the same batch of 32.
 ## Quickstart
 
 ```bash
+pip install gr00t-bonsai                      # torch and numpy only
+
+# or from a clone:
 git clone https://github.com/hly000/gr00t-bonsai && cd gr00t-bonsai
 pip install -e .                              # torch and numpy only
 python examples/standalone_lowmem_adamw.py    # the optimizer on a toy model, CPU or GPU, under a minute
@@ -47,7 +50,7 @@ python examples/standalone_lowmem_adamw.py    # the optimizer on a toy model, CP
 
 ## Fine-tune GR00T on 24 GB
 
-Needs one 24 GB NVIDIA GPU and [Isaac-GR00T](https://github.com/NVIDIA/Isaac-GR00T) checked out at `$GR00T_ROOT` ([full requirements](docs/LIMITATIONS.md#requirements)). It trains what upstream trains by default: the projector and DiT action head (1.62B parameters), with the VLM frozen.
+Needs one 24 GB NVIDIA GPU and [Isaac-GR00T](https://github.com/NVIDIA/Isaac-GR00T) checked out at `$GR00T_ROOT` ([full requirements](https://github.com/hly000/gr00t-bonsai/blob/main/docs/LIMITATIONS.md#requirements)). It trains what upstream trains by default: the projector and DiT action head (1.62B parameters), with the VLM frozen.
 
 ```bash
 MODE=lowmem24_b32 EMA_DECAY=0 MAX_STEPS=3000 TRAIN_SEED=42 N_EPISODES=10 \
@@ -85,11 +88,21 @@ optimizer.step(grad_scale=scale)
 optimizer.zero_grad(set_to_none=True)
 ```
 
-`comp_dtype="int8"` is what the 24 GB modes use; the default `"bf16"` takes one more byte per parameter. On the 1.62B-parameter action head (RTX 4090) it is level with `FlashAdamW-24`: 22.35 ms/step and 7.07 bytes/param against 23.18 ms and 7.14. `bitsandbytes.AdamW8bit` takes 47.90 ms at 10.05 bytes/param on fp32 weights. [Full table](docs/RESULTS.md#optimizer-microbenchmark-537-action-head-tensors-162b-parameters) · [runnable example with EMA](examples/standalone_lowmem_adamw.py)
+`comp_dtype="int8"` is what the 24 GB modes use; the default `"bf16"` takes one more byte per parameter. On the 1.62B-parameter action head (RTX 4090) it is level with `FlashAdamW-24`: 22.35 ms/step and 7.07 bytes/param against 23.18 ms and 7.14. `bitsandbytes.AdamW8bit` takes 47.90 ms at 10.05 bytes/param on fp32 weights. [Full table](https://github.com/hly000/gr00t-bonsai/blob/main/docs/RESULTS.md#optimizer-microbenchmark-537-action-head-tensors-162b-parameters) · [runnable example with EMA](https://github.com/hly000/gr00t-bonsai/blob/main/examples/standalone_lowmem_adamw.py)
 
 ## Stream from S3 or GCS, resume in the same data order
 
 Train from object storage with no download first. After a Spot preemption, the resumed run reads the same batches the uninterrupted run would have (50/50 batch fingerprints matched in one 80-step test; stock reseeds its loader). This is a guarantee about data order, not about bit-identical weights.
+
+The `[lance]` extra (and `[s3]`, `[gcs]`, `[cloud]`) depends on `lancedb>=0.42.0b26`, which is a prerelease — the latest stable version on PyPI is 0.41.0. Install with `--pre` (or uv's `--prerelease=allow`):
+
+```bash
+pip install --pre "gr00t-bonsai[lance]"
+# or, for S3 and GCS as well:
+pip install --pre "gr00t-bonsai[cloud]"
+```
+
+From a clone, the full stack used in the published runs is:
 
 ```bash
 uv pip install --prerelease=allow --extra-index-url https://pypi.fury.io/lancedb/ \
@@ -100,12 +113,12 @@ uv pip install --prerelease=allow --extra-index-url https://pypi.fury.io/lancedb
 gr00t-lance-convert --src s3://my-bucket/my-v2-dataset --out s3://my-bucket/my-v2-lance --video-mode external
 ```
 
-The training script above reads Lance through [`scripts/launch_finetune_lance.py`](scripts/launch_finetune_lance.py). Measurements: [Benchmarks](docs/BENCHMARKS.md#lance-data-layer-spot-resume-and-curation-a100).
+The training script above reads Lance through [`scripts/launch_finetune_lance.py`](https://github.com/hly000/gr00t-bonsai/blob/main/scripts/launch_finetune_lance.py). Measurements: [Benchmarks](https://github.com/hly000/gr00t-bonsai/blob/main/docs/BENCHMARKS.md#lance-data-layer-spot-resume-and-curation-a100).
 
 ## How it works
 
 <div align="center">
-<img src="docs/assets/architecture.png" width="820" alt="24 GB fine-tuning pipeline: Lance dataset, frozen bf16 VLM backbone, K noise draws per frame, the trainable action head, LowMemAdamW, and optional DiT activation checkpointing">
+<img src="https://raw.githubusercontent.com/hly000/gr00t-bonsai/main/docs/assets/architecture.png" width="820" alt="24 GB fine-tuning pipeline: Lance dataset, frozen bf16 VLM backbone, K noise draws per frame, the trainable action head, LowMemAdamW, and optional DiT activation checkpointing">
 </div>
 
 - **`LowMemAdamW`** stores weights in bf16 and carries the rounding error of each update in one int8 per weight (FlashOptim's scheme). The second moment is an 8-bit code with a 5-bit exponent and 3-bit mantissa, the first moment is stored as `m/√v` in int8, and both use stochastic rounding.
@@ -125,7 +138,7 @@ Isaac-GR00T is not forked or patched on disk: everything is applied at run time.
 - Keep 32 frames per optimizer step. In one run at the same step count, a batch of 16 scored 36 against 75.
 - The Triton kernel is tested against the CPU reference on a GPU, but CI runs on CPU only.
 
-The full list, with negative results and the differences from upstream, is in [docs/LIMITATIONS.md](docs/LIMITATIONS.md). Commands that reproduce every table are in [docs/BENCHMARKS.md](docs/BENCHMARKS.md#reproduction-commands).
+The full list, with negative results and the differences from upstream, is in [docs/LIMITATIONS.md](https://github.com/hly000/gr00t-bonsai/blob/main/docs/LIMITATIONS.md). Commands that reproduce every table are in [docs/BENCHMARKS.md](https://github.com/hly000/gr00t-bonsai/blob/main/docs/BENCHMARKS.md#reproduction-commands).
 
 ## Citation
 
@@ -142,13 +155,13 @@ If you use the optimizer, please also cite [FlashOptim](https://arxiv.org/abs/26
 
 ## Acknowledgments
 
-Built on [NVIDIA Isaac-GR00T](https://github.com/NVIDIA/Isaac-GR00T), [Hugging Face LeRobot](https://github.com/huggingface/lerobot) and [lerobot-lancedb](https://github.com/lancedb/lerobot-lancedb), and evaluated with [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO). Parts of the code are adapted from Isaac-GR00T (Apache-2.0); see [NOTICE](NOTICE). The optimizer follows [FlashOptim](https://github.com/databricks/flashoptim) for weight compensation and uses it and [bitsandbytes](https://github.com/bitsandbytes-foundation/bitsandbytes) as baselines; no code from either is included.
+Built on [NVIDIA Isaac-GR00T](https://github.com/NVIDIA/Isaac-GR00T), [Hugging Face LeRobot](https://github.com/huggingface/lerobot) and [lerobot-lancedb](https://github.com/lancedb/lerobot-lancedb), and evaluated with [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO). Parts of the code are adapted from Isaac-GR00T (Apache-2.0); see [NOTICE](https://github.com/hly000/gr00t-bonsai/blob/main/NOTICE). The optimizer follows [FlashOptim](https://github.com/databricks/flashoptim) for weight compensation and uses it and [bitsandbytes](https://github.com/bitsandbytes-foundation/bitsandbytes) as baselines; no code from either is included.
 
-Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) and the [changelog](CHANGELOG.md).
+Contributions are welcome: see [CONTRIBUTING.md](https://github.com/hly000/gr00t-bonsai/blob/main/CONTRIBUTING.md) and the [changelog](https://github.com/hly000/gr00t-bonsai/blob/main/CHANGELOG.md).
 
 ## License
 
-The code in this repository is licensed under [Apache-2.0](LICENSE). See also [NOTICE](NOTICE).
+The code in this repository is licensed under [Apache-2.0](https://github.com/hly000/gr00t-bonsai/blob/main/LICENSE). See also [NOTICE](https://github.com/hly000/gr00t-bonsai/blob/main/NOTICE).
 
 - **NVIDIA Isaac-GR00T** (runtime dependency): the upstream *code* is Apache-2.0. **Model weights** such as `nvidia/GR00T-N1.7-3B` are licensed separately under the [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/). You must accept that license to download and use the weights; this repository's Apache-2.0 license does not grant it.
 - **LIBERO** (evaluation): the [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO) *codebase* is MIT; the demonstration *datasets* are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

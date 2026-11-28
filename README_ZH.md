@@ -8,15 +8,15 @@ NVIDIA 建议用 40 GB 以上的显卡微调 GR00T N1.7：默认配置峰值显�
 本仓库在 RTX 4090 上用 **18 GB** 跑同一套配置，batch 同样是 32。
 
 <p>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="License: Apache-2.0"></a>
+  <a href="https://github.com/hly000/gr00t-bonsai/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="License: Apache-2.0"></a>
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB.svg" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/PyTorch-tested%20on%202.8%20%2F%202.9-EE4C2C.svg" alt="PyTorch：在 2.8 和 2.9 上测试">
   <a href="https://github.com/hly000/gr00t-bonsai/actions/workflows/tests.yml"><img src="https://github.com/hly000/gr00t-bonsai/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
 </p>
 
-[English](README.md) · **简体中文** · [结果台账](docs/RESULTS.md) · [基准说明](docs/BENCHMARKS.md) · [局限](docs/LIMITATIONS_ZH.md) · [FAQ](docs/FAQ.md)
+[English](https://github.com/hly000/gr00t-bonsai/blob/main/README.md) · **简体中文** · [结果台账](https://github.com/hly000/gr00t-bonsai/blob/main/docs/RESULTS.md) · [基准说明](https://github.com/hly000/gr00t-bonsai/blob/main/docs/BENCHMARKS.md) · [局限](https://github.com/hly000/gr00t-bonsai/blob/main/docs/LIMITATIONS_ZH.md) · [FAQ](https://github.com/hly000/gr00t-bonsai/blob/main/docs/FAQ.md)
 
-<img src="docs/assets/fig1_hero_summary.png" width="860" alt="峰值显存（官方 37.0 和 39.2 GiB，本仓库 18.2 和 20.6 GiB）与 3,000 步后的 LIBERO-10 成功率（一组噪声 72.3 对 72.0，两组噪声 83.0 对 83.7），官方在 A100 上、本仓库在 RTX 4090 上">
+<img src="https://raw.githubusercontent.com/hly000/gr00t-bonsai/main/docs/assets/fig1_hero_summary.png" width="860" alt="峰值显存（官方 37.0 和 39.2 GiB，本仓库 18.2 和 20.6 GiB）与 3,000 步后的 LIBERO-10 成功率（一组噪声 72.3 对 72.0，两组噪声 83.0 对 83.7），官方在 A100 上、本仓库在 RTX 4090 上">
 
 </div>
 
@@ -28,7 +28,7 @@ NVIDIA 建议用 40 GB 以上的显卡微调 GR00T N1.7：默认配置峰值显�
 | 权重 + 梯度 + 优化器状态 | 16 字节/参数 | 7.07 字节/参数（`FlashAdamW-24` 是 7.14） |
 | 抢占后续训，读到的 batch | 0/50 与不中断时一致 | 50/50 一致 |
 
-**这里的结论是省显存，不是涨精度。** 在这些实验里，24 GB 方案和官方得分相同，并不更高。每个分数是 100 个回合（每任务 10 个，约 ±9 个点），官方在 A100 上评测、本仓库在 RTX 4090 上评测，三个种子排除不了 10 个点以内的差距。“官方”指官方的训练器加 fp32 AdamW，通过本仓库的启动脚本、在同一份数据集上运行。显存按 `nvidia-smi` 的读数，单位是 GiB。每个数字都来自 [`results/`](results/) 下的文件，见[结果台账](docs/RESULTS.md)和[局限说明](docs/LIMITATIONS_ZH.md)。
+**这里的结论是省显存，不是涨精度。** 在这些实验里，24 GB 方案和官方得分相同，并不更高。每个分数是 100 个回合（每任务 10 个，约 ±9 个点），官方在 A100 上评测、本仓库在 RTX 4090 上评测，三个种子排除不了 10 个点以内的差距。“官方”指官方的训练器加 fp32 AdamW，通过本仓库的启动脚本、在同一份数据集上运行。显存按 `nvidia-smi` 的读数，单位是 GiB。每个数字都来自 [`results/`](https://github.com/hly000/gr00t-bonsai/tree/main/results) 下的文件，见[结果台账](https://github.com/hly000/gr00t-bonsai/blob/main/docs/RESULTS.md)和[局限说明](https://github.com/hly000/gr00t-bonsai/blob/main/docs/LIMITATIONS_ZH.md)。
 
 ## 哪些是新的，哪些不是
 
@@ -40,6 +40,9 @@ NVIDIA 建议用 40 GB 以上的显卡微调 GR00T N1.7：默认配置峰值显�
 ## 快速开始
 
 ```bash
+pip install gr00t-bonsai                      # 只装 torch 和 numpy
+
+# 或从仓库安装：
 git clone https://github.com/hly000/gr00t-bonsai && cd gr00t-bonsai
 pip install -e .                              # 只装 torch 和 numpy
 python examples/standalone_lowmem_adamw.py    # 在玩具模型上跑优化器，CPU/GPU 均可，一分钟内结束
@@ -47,7 +50,7 @@ python examples/standalone_lowmem_adamw.py    # 在玩具模型上跑优化器�
 
 ## 在 24 GB 显卡上微调 GR00T
 
-需要一张 24 GB 的 NVIDIA 显卡，并把 [Isaac-GR00T](https://github.com/NVIDIA/Isaac-GR00T) 检出到 `$GR00T_ROOT`（[完整环境要求](docs/LIMITATIONS_ZH.md#环境要求)）。训练的部分和官方默认一致：projector 和 DiT Action Head（1.62B 参数），VLM 冻结。
+需要一张 24 GB 的 NVIDIA 显卡，并把 [Isaac-GR00T](https://github.com/NVIDIA/Isaac-GR00T) 检出到 `$GR00T_ROOT`（[完整环境要求](https://github.com/hly000/gr00t-bonsai/blob/main/docs/LIMITATIONS_ZH.md#环境要求)）。训练的部分和官方默认一致：projector 和 DiT Action Head（1.62B 参数），VLM 冻结。
 
 ```bash
 MODE=lowmem24_b32 EMA_DECAY=0 MAX_STEPS=3000 TRAIN_SEED=42 N_EPISODES=10 \
@@ -85,11 +88,21 @@ optimizer.step(grad_scale=scale)
 optimizer.zero_grad(set_to_none=True)
 ```
 
-24 GB 模式用的是 `comp_dtype="int8"`；默认值 `"bf16"` 每参数多占 1 字节。在 1.62B 参数的 Action Head 上（RTX 4090），它和 `FlashAdamW-24` 持平：22.35 ms/步、7.07 字节/参数，对方是 23.18 ms、7.14。fp32 权重上的 `bitsandbytes.AdamW8bit` 是 47.90 ms、10.05 字节/参数。[完整表格](docs/RESULTS.md#optimizer-microbenchmark-537-action-head-tensors-162b-parameters) · [带 EMA 的可运行示例](examples/standalone_lowmem_adamw.py)
+24 GB 模式用的是 `comp_dtype="int8"`；默认值 `"bf16"` 每参数多占 1 字节。在 1.62B 参数的 Action Head 上（RTX 4090），它和 `FlashAdamW-24` 持平：22.35 ms/步、7.07 字节/参数，对方是 23.18 ms、7.14。fp32 权重上的 `bitsandbytes.AdamW8bit` 是 47.90 ms、10.05 字节/参数。[完整表格](https://github.com/hly000/gr00t-bonsai/blob/main/docs/RESULTS.md#optimizer-microbenchmark-537-action-head-tensors-162b-parameters) · [带 EMA 的可运行示例](https://github.com/hly000/gr00t-bonsai/blob/main/examples/standalone_lowmem_adamw.py)
 
 ## 从 S3 或 GCS 流式读取，续训时数据顺序不变
 
 直接从对象存储训练，不用先下载。Spot 实例被抢占后续训，读到的 batch 和不中断时相同（一次 80 步的测试里 50/50 个 batch 指纹一致；官方会给加载器重新播种）。这保证的是数据顺序，不是权重逐比特一致。
+
+`[lance]` 附加依赖（以及 `[s3]`、`[gcs]`、`[cloud]`）需要 `lancedb>=0.42.0b26`，这是预发布版本——PyPI 上最新的稳定版是 0.41.0。安装时请加 `--pre`（或 uv 的 `--prerelease=allow`）：
+
+```bash
+pip install --pre "gr00t-bonsai[lance]"
+# 若还需要 S3 和 GCS：
+pip install --pre "gr00t-bonsai[cloud]"
+```
+
+从仓库安装、复现已发布实验用的完整依赖如下：
 
 ```bash
 uv pip install --prerelease=allow --extra-index-url https://pypi.fury.io/lancedb/ \
@@ -100,12 +113,12 @@ uv pip install --prerelease=allow --extra-index-url https://pypi.fury.io/lancedb
 gr00t-lance-convert --src s3://my-bucket/my-v2-dataset --out s3://my-bucket/my-v2-lance --video-mode external
 ```
 
-上面的训练脚本通过 [`scripts/launch_finetune_lance.py`](scripts/launch_finetune_lance.py) 读 Lance。实测数据见[基准说明](docs/BENCHMARKS.md#lance-data-layer-spot-resume-and-curation-a100)。
+上面的训练脚本通过 [`scripts/launch_finetune_lance.py`](https://github.com/hly000/gr00t-bonsai/blob/main/scripts/launch_finetune_lance.py) 读 Lance。实测数据见[基准说明](https://github.com/hly000/gr00t-bonsai/blob/main/docs/BENCHMARKS.md#lance-data-layer-spot-resume-and-curation-a100)。
 
 ## 原理
 
 <div align="center">
-<img src="docs/assets/architecture.png" width="820" alt="24 GB 微调流程：Lance 数据集、冻结的 bf16 VLM 主干、每帧 K 组噪声、可训练的 Action Head、LowMemAdamW，以及可选的 DiT 激活检查点">
+<img src="https://raw.githubusercontent.com/hly000/gr00t-bonsai/main/docs/assets/architecture.png" width="820" alt="24 GB 微调流程：Lance 数据集、冻结的 bf16 VLM 主干、每帧 K 组噪声、可训练的 Action Head、LowMemAdamW，以及可选的 DiT 激活检查点">
 </div>
 
 - **`LowMemAdamW`**：权重以 bf16 存储，每次更新的舍入误差用每个权重 1 个 int8 记下来（FlashOptim 的方案）。二阶动量是 5 位指数加 3 位尾数的 8 位编码，一阶动量以 `m/√v` 存成 int8，两者都做随机舍入。
@@ -125,21 +138,21 @@ gr00t-lance-convert --src s3://my-bucket/my-v2-dataset --out s3://my-bucket/my-v
 - 每个优化器步要保持 32 帧。同样步数下的一次实验里，batch 16 得 36，batch 32 得 75。
 - Triton 内核在 GPU 上和 CPU 参考实现对拍过，但 CI 只在 CPU 上跑。
 
-完整列表（含负面结果、与官方的差异）见 [docs/LIMITATIONS_ZH.md](docs/LIMITATIONS_ZH.md)。每张表的复现命令见 [docs/BENCHMARKS.md](docs/BENCHMARKS.md#reproduction-commands)。
+完整列表（含负面结果、与官方的差异）见 [docs/LIMITATIONS_ZH.md](https://github.com/hly000/gr00t-bonsai/blob/main/docs/LIMITATIONS_ZH.md)。每张表的复现命令见 [docs/BENCHMARKS.md](https://github.com/hly000/gr00t-bonsai/blob/main/docs/BENCHMARKS.md#reproduction-commands)。
 
 ## 引用
 
-见[英文版](README.md#citation)的 BibTeX，或直接使用 [CITATION.cff](CITATION.cff)。使用优化器时请同时引用 [FlashOptim](https://arxiv.org/abs/2602.23349)。
+见[英文版](https://github.com/hly000/gr00t-bonsai/blob/main/README.md#citation)的 BibTeX，或直接使用 [CITATION.cff](https://github.com/hly000/gr00t-bonsai/blob/main/CITATION.cff)。使用优化器时请同时引用 [FlashOptim](https://arxiv.org/abs/2602.23349)。
 
 ## 致谢
 
-本项目建立在 [NVIDIA Isaac-GR00T](https://github.com/NVIDIA/Isaac-GR00T)、[Hugging Face LeRobot](https://github.com/huggingface/lerobot) 和 [lerobot-lancedb](https://github.com/lancedb/lerobot-lancedb) 之上，评测使用 [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO)。优化器的权重补偿沿用 [FlashOptim](https://github.com/databricks/flashoptim) 的方案，并以它和 [bitsandbytes](https://github.com/bitsandbytes-foundation/bitsandbytes) 作为对照基线，仓库里不包含两者的代码。部分代码改编自 Isaac-GR00T（Apache-2.0），见 [NOTICE](NOTICE)。
+本项目建立在 [NVIDIA Isaac-GR00T](https://github.com/NVIDIA/Isaac-GR00T)、[Hugging Face LeRobot](https://github.com/huggingface/lerobot) 和 [lerobot-lancedb](https://github.com/lancedb/lerobot-lancedb) 之上，评测使用 [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO)。优化器的权重补偿沿用 [FlashOptim](https://github.com/databricks/flashoptim) 的方案，并以它和 [bitsandbytes](https://github.com/bitsandbytes-foundation/bitsandbytes) 作为对照基线，仓库里不包含两者的代码。部分代码改编自 Isaac-GR00T（Apache-2.0），见 [NOTICE](https://github.com/hly000/gr00t-bonsai/blob/main/NOTICE)。
 
-欢迎贡献，见 [CONTRIBUTING.md](CONTRIBUTING.md) 和[变更记录](CHANGELOG.md)。
+欢迎贡献，见 [CONTRIBUTING.md](https://github.com/hly000/gr00t-bonsai/blob/main/CONTRIBUTING.md) 和[变更记录](https://github.com/hly000/gr00t-bonsai/blob/main/CHANGELOG.md)。
 
 ## 许可证
 
-本仓库中的代码采用 [Apache-2.0](LICENSE) 许可，详见 [NOTICE](NOTICE)。
+本仓库中的代码采用 [Apache-2.0](https://github.com/hly000/gr00t-bonsai/blob/main/LICENSE) 许可，详见 [NOTICE](https://github.com/hly000/gr00t-bonsai/blob/main/NOTICE)。
 
 - **NVIDIA Isaac-GR00T**（运行时依赖）：上游*代码*为 Apache-2.0。**模型权重**（例如 `nvidia/GR00T-N1.7-3B`）另受 [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/) 约束。下载和使用权重需要接受该许可；本仓库的 Apache-2.0 并不授予该许可。
 - **LIBERO**（评测）：[LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO) *代码*为 MIT；演示*数据集*为 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
