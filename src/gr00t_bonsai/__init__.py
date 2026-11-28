@@ -19,7 +19,7 @@ from ._hub_compat import ensure_hub_compat
 
 ensure_hub_compat()
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 _LAZY: dict[str, str] = {
     # GR00T compat types

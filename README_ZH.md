@@ -94,13 +94,14 @@ optimizer.zero_grad(set_to_none=True)
 
 直接从对象存储训练，不用先下载。Spot 实例被抢占后续训，读到的 batch 和不中断时相同（一次 80 步的测试里 50/50 个 batch 指纹一致；官方会给加载器重新播种）。这保证的是数据顺序，不是权重逐比特一致。
 
-`[lance]` 附加依赖（以及 `[s3]`、`[gcs]`、`[cloud]`）需要 `lancedb>=0.42.0b26`，这是预发布版本——PyPI 上最新的稳定版是 0.41.0。安装时请加 `--pre`（或 uv 的 `--prerelease=allow`）：
+数据层依赖两个还不在 PyPI 上的包：`lancedb>=0.42.0b26`（预发布版，只发布在 LanceDB 自己的软件源），以及 GitHub 上的 `lerobot-lancedb`（它在 PyPI 上的版本缺少本仓库用到的一个模块）。安装命令：
 
 ```bash
-pip install --pre "gr00t-bonsai[lance]"
-# 若还需要 S3 和 GCS：
-pip install --pre "gr00t-bonsai[cloud]"
+pip install --pre --extra-index-url https://pypi.fury.io/lancedb/ \
+  "gr00t-bonsai[cloud]" "lerobot-lancedb[s3] @ git+https://github.com/lancedb/lerobot-lancedb.git"
 ```
+
+只运行 `pip install "gr00t-bonsai[cloud]"` 会装不上，因为那个 lancedb 预发布版不在 PyPI 上。
 
 从仓库安装、复现已发布实验用的完整依赖如下：
 

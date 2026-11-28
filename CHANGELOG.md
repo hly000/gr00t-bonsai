@@ -4,6 +4,13 @@ All notable changes to `gr00t-bonsai` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-11-28
+
+### Fixed
+- The data-layer install command. `pip install --pre "gr00t-bonsai[lance]"`, as 0.1.0's README said, cannot resolve: `lancedb>=0.42.0b26` is only on LanceDB's own index, and `lerobot-lancedb` 0.3.1 on PyPI lacks `lerobot_lancedb._source`. The README and FAQ now give a command that works, and the four `gr00t-lance-*` tools that need `_source` print it instead of a bare `ModuleNotFoundError`.
+- The source distribution includes `tests/conftest.py`, so its tests can run.
+- The `dev` extra installs `transformers`, `accelerate` and `psutil`, so the contributor setup in `CONTRIBUTING.md` runs the whole test suite as CI does; before, 10 Trainer-integration tests failed with `ModuleNotFoundError`.
+
 ## [0.1.0] - 2026-11-28
 
 First public release.
@@ -21,7 +28,7 @@ First public release.
 - GitHub Actions workflow (`publish.yml`) to publish releases to PyPI with Trusted Publishing (OIDC, no API tokens).
 
 ### Notes
-- `pip install gr00t-bonsai` (or `pip install -e .`) installs only `torch` and `numpy`. The data layer needs the `[lance]`, `[s3]`, `[gcs]` or `[cloud]` extra. Those extras depend on `lancedb>=0.42.0b26`, a prerelease, so `pip install` needs `--pre`.
+- `pip install gr00t-bonsai` (or `pip install -e .`) installs only `torch` and `numpy`. The data layer needs the `[lance]`, `[s3]`, `[gcs]` or `[cloud]` extra; see 0.1.1 for the command that installs it.
 - README and README_ZH image and documentation links use absolute GitHub URLs so they render on PyPI.
 - The package was developed as `gr00t_lancedb`. `import gr00t_lancedb` still works through a shim that re-exports `gr00t_bonsai` and emits a `DeprecationWarning`, and on-disk metadata keys such as `gr00t_lancedb.embedding` are unchanged.
 - The GPU results were produced with a pre-release revision; see `docs/BENCHMARKS.md` for what differs.

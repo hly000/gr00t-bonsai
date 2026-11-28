@@ -43,12 +43,17 @@ from lerobot_lancedb import (
     build_video_byte_index,
     to_lance_column,
 )
-from lerobot_lancedb._source import (
-    DEFAULT_IO_WORKERS,
-    is_remote_uri,
-    normalize_base_uri,
-    open_source,
-)
+from ._install_hints import raise_for_missing_lerobot_lancedb
+
+try:
+    from lerobot_lancedb._source import (
+        DEFAULT_IO_WORKERS,
+        is_remote_uri,
+        normalize_base_uri,
+        open_source,
+    )
+except ModuleNotFoundError as exc:  # the PyPI release of lerobot-lancedb predates _source
+    raise_for_missing_lerobot_lancedb(exc)
 from lerobot_lancedb.convert import (
     EXTERNAL_VIDEO_BATCH_BYTES,
     VIDEO_BATCH_BYTES,

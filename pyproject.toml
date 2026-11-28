@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gr00t-bonsai"
-version = "0.1.0"
+version = "0.1.1"
 description = "Fine-tune NVIDIA Isaac-GR00T N1.7 on a single 24 GB GPU — LowMemAdamW (about 7 bytes/param), online multi-noise flow matching, Lance streaming from S3/GCS, and Spot resume that restores the data order."
 readme = "README.md"
 license = { text = "Apache-2.0" }
@@ -64,6 +64,10 @@ dev = [
     "ruff>=0.8",
     "moto[server]>=5.0",
     "av>=12.0",
+    # the Hugging Face Trainer integration tests (CI's full-lance job installs the same)
+    "transformers>=4.40",
+    "accelerate>=0.30",
+    "psutil>=5.9",
 ]
 
 [project.scripts]
