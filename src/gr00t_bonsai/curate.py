@@ -27,7 +27,12 @@ import numpy as np
 import pyarrow as pa
 
 from lerobot_lancedb import FRAMES_TABLE, META_TABLE, VIDEOS_TABLE, to_lance_column
-from lerobot_lancedb._source import is_remote_uri
+from ._install_hints import raise_for_missing_lerobot_lancedb
+
+try:
+    from lerobot_lancedb._source import is_remote_uri
+except ModuleNotFoundError as exc:  # the PyPI release of lerobot-lancedb predates _source
+    raise_for_missing_lerobot_lancedb(exc)
 from lerobot_lancedb.convert import _connect_output
 
 from .metadata import (

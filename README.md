@@ -94,13 +94,14 @@ optimizer.zero_grad(set_to_none=True)
 
 Train from object storage with no download first. After a Spot preemption, the resumed run reads the same batches the uninterrupted run would have (50/50 batch fingerprints matched in one 80-step test; stock reseeds its loader). This is a guarantee about data order, not about bit-identical weights.
 
-The `[lance]` extra (and `[s3]`, `[gcs]`, `[cloud]`) depends on `lancedb>=0.42.0b26`, which is a prerelease — the latest stable version on PyPI is 0.41.0. Install with `--pre` (or uv's `--prerelease=allow`):
+The data layer needs two packages that are not on PyPI yet: `lancedb>=0.42.0b26`, a prerelease published on LanceDB's own package index, and the GitHub version of `lerobot-lancedb`, whose PyPI release lacks a module this code uses. Install it with:
 
 ```bash
-pip install --pre "gr00t-bonsai[lance]"
-# or, for S3 and GCS as well:
-pip install --pre "gr00t-bonsai[cloud]"
+pip install --pre --extra-index-url https://pypi.fury.io/lancedb/ \
+  "gr00t-bonsai[cloud]" "lerobot-lancedb[s3] @ git+https://github.com/lancedb/lerobot-lancedb.git"
 ```
+
+`pip install "gr00t-bonsai[cloud]"` on its own cannot resolve: the lancedb prerelease is not on PyPI.
 
 From a clone, the full stack used in the published runs is:
 

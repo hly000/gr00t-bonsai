@@ -3,10 +3,13 @@
 ## Setup
 
 **Do I need LanceDB to use the optimizer?**
-No. `pip install -e .` installs `torch` and `numpy` only, and `from gr00t_bonsai import LowMemAdamW, CpuShadowEMA` does not import Lance. The data layer needs the `[lance]` extra (`[s3]`, `[gcs]` or `[cloud]` add the storage client).
+No. `pip install gr00t-bonsai` installs `torch` and `numpy` only, and `from gr00t_bonsai import LowMemAdamW, CpuShadowEMA` does not import Lance. The data layer needs the `[lance]` extra (`[s3]`, `[gcs]` or `[cloud]` add the storage client), installed with the command in the README.
 
-**`pip install -e ".[lance]"` cannot find `lancedb>=0.42.0b26`.**
-That is a prerelease on LanceDB's own index. Use the full command from the README: `--prerelease=allow --extra-index-url https://pypi.fury.io/lancedb/`.
+**`pip install "gr00t-bonsai[lance]"` fails with `resolution-too-deep`, or cannot find `lancedb>=0.42.0b26`.**
+That lancedb version is a prerelease on LanceDB's own index, not on PyPI, so pip backtracks until it gives up. Add `--pre --extra-index-url https://pypi.fury.io/lancedb/`, as in the README.
+
+**`gr00t-lance-convert` fails with `No module named 'lerobot_lancedb._source'`.**
+The PyPI release of `lerobot-lancedb` (0.3.1) predates that module. Install it from GitHub: `pip install --force-reinstall --no-deps "lerobot-lancedb @ git+https://github.com/lancedb/lerobot-lancedb.git"`. The GitHub version reports the same version number, so pip will not replace it without `--force-reinstall`.
 
 **`gr00t-lance-convert` fails with `ModuleNotFoundError: No module named 'lancedb'` (or `pyarrow`).**
 The command-line tools belong to the data layer. Install the `[lance]` extra.
