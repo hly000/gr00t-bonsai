@@ -1,0 +1,35 @@
+gr00t-bonsai
+Copyright 2026 gr00t-bonsai contributors
+
+This project is independent and is not affiliated with or endorsed by NVIDIA or LanceDB.
+
+It depends at runtime on:
+
+- NVIDIA Isaac-GR00T, licensed under Apache-2.0
+  (https://github.com/NVIDIA/Isaac-GR00T). Model weights such as
+  nvidia/GR00T-N1.7-3B are licensed separately under the NVIDIA Open Model
+  License (https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/).
+  That license is not granted by this repository's Apache-2.0 license.
+
+- Hugging Face LeRobot (Apache-2.0) and lerobot-lancedb.
+
+- LIBERO (https://github.com/Lifelong-Robot-Learning/LIBERO): the codebase is
+  MIT; the demonstration datasets are Creative Commons Attribution 4.0
+  International (CC BY 4.0).
+
+It includes code adapted from NVIDIA Isaac-GR00T, Copyright (c) NVIDIA
+CORPORATION & AFFILIATES, licensed under Apache-2.0:
+
+- src/gr00t_bonsai/vl_cache/accel.py: the multi-noise training forward is
+  adapted from Gr00tN1d7ActionHead.forward
+  (gr00t/model/gr00t_n1d7/gr00t_n1d7.py), modified to draw K timesteps and
+  noise samples per frame.
+- The data-layer modules that plug into Isaac-GR00T's trainer
+  (sharded_dataset.py, episode_loader.py, metadata.py, resumable_mixture.py,
+  exact_resume.py, _gr00t_compat.py) mirror the interfaces of the upstream
+  dataset and trainer classes and reuse short passages from them.
+
+Isaac-GR00T itself is not redistributed; it is imported at run time from the
+user's own checkout.
+
+See LICENSE and the License section of README.md.

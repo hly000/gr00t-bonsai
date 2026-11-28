@@ -1,0 +1,36 @@
+name: Bug Report
+description: Report a bug, OOM, numerical issue, or checkpoint incompatibility
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Describe the bug
+      description: A clear and concise description of what went wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps / command
+      description: Exact command, MODE, dataset, and commit SHA.
+      render: bash
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: GPU model & usable VRAM, CUDA/PyTorch/Triton versions, Isaac-GR00T commit, host RAM.
+      placeholder: |
+        - GPU: RTX 4090 (24 GB)
+        - PyTorch / CUDA / Triton:
+        - gr00t-bonsai commit:
+        - Isaac-GR00T commit:
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error logs / traceback
+      render: text

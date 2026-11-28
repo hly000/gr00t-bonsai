@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "gr00t-bonsai: 24 GB single-GPU fine-tuning, Lance streaming and Spot resume for NVIDIA Isaac-GR00T"
+type: software
+authors:
+  - name: "gr00t-bonsai contributors"
+license: Apache-2.0
+repository-code: "https://github.com/hly000/gr00t-bonsai"
+url: "https://github.com/hly000/gr00t-bonsai"
+version: 0.1.0
+date-released: "2026-11-28"
+keywords:
+  - robotics
+  - vision-language-action
+  - gr00t
+  - low-memory-training
+  - optimizer

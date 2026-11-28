@@ -1,0 +1,25 @@
+# Changelog
+
+All notable changes to `gr00t-bonsai` are documented in this file.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.1.0] - 2026-11-28
+
+First public release.
+
+### Added
+- `LowMemAdamW`: AdamW over bf16 weights with a carried rounding error (`comp_dtype="bf16"` or `"int8"`, the latter following FlashOptim's weight splitting) and 8-bit moments, 7.07 to 8.08 bytes per parameter including weights and gradients (22.35 ms/step on an RTX 4090 with `int8`). Triton kernel on CUDA, PyTorch reference elsewhere.
+- 24 GB training modes for GR00T N1.7 in `scripts/run_online_turbo.sh` (default `MODE=lowmem24_b32`, 18.2 GB on an RTX 4090 at 32 frames per step), with online multi-noise flow matching (`K` timesteps and noise draws per frame, image augmentation kept online).
+- `checkpoint_dit_blocks`: optional per-block activation checkpointing for `AlternateVLDiT`, whose own `gradient_checkpointing` flag is not read by its forward pass. Off in the published runs.
+- `CpuShadowEMA`: optional fp32 EMA kept in host RAM, exported as an `ema-checkpoint-<step>` directory with the GR00T processor and `experiment_cfg` files.
+- Seeded one-process-per-episode LIBERO-10 / LIBERO-Spatial evaluator (`--suite libero_10|libero_spatial`) and paired statistics (`scripts/eval_libero10_checkpoint.py`, `scripts/libero_eval_stats.py`, `scripts/compare_libero_evals.py`).
+- Lance streaming from S3/GCS with GR00T `modality.json` parity (`LanceEpisodeLoader`, `LanceShardedSingleStepDataset`, `ResumableLanceMixtureDataset`), and Spot-preemption resume that restores the data order (`SpotResumableGr00tTrainer`, `SIGTERM` handler).
+- Conversion and curation tools: `gr00t-lance-convert`, `gr00t-lance-attach`, `gr00t-lance-curate`, `gr00t-lance-vector-curate`, `gr00t-spot-bench`.
+- Result files for every published number under `results/`, `scripts/make_readme_results.py` (writes `docs/RESULTS.md`; CI checks it is current) and `scripts/make_readme_figures.py` (redraws the README figures).
+- Docs: `README.md` / `README_ZH.md`, `docs/LIMITATIONS.md` / `docs/LIMITATIONS_ZH.md`, `docs/RESULTS.md`, `docs/BENCHMARKS.md`, `docs/FAQ.md`, `docs/ROADMAP.md`, `docs/turbo-kernels.md`, `docs/vector-curation.md`; project files `CONTRIBUTING.md`, `CITATION.cff`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `NOTICE`, issue and PR templates, `requirements/ci-standalone.txt`, `docker/Dockerfile`.
+
+### Notes
+- `pip install -e .` installs only `torch` and `numpy`. The data layer needs the `[lance]`, `[s3]`, `[gcs]` or `[cloud]` extra.
+- The package was developed as `gr00t_lancedb`. `import gr00t_lancedb` still works through a shim that re-exports `gr00t_bonsai` and emits a `DeprecationWarning`, and on-disk metadata keys such as `gr00t_lancedb.embedding` are unchanged.
+- The GPU results were produced with a pre-release revision; see `docs/BENCHMARKS.md` for what differs.

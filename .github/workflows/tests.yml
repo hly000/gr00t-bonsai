@@ -1,0 +1,77 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  turbo-standalone:
+    name: Turbo & LowMemAdamW (zero-Lance CPU)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
+
+      - name: Install pinned standalone dependencies
+        run: |
+          uv venv --python 3.12 .venv
+          uv pip install --python .venv/bin/python \
+            --extra-index-url https://download.pytorch.org/whl/cpu \
+            --index-strategy unsafe-best-match \
+            -r requirements/ci-standalone.txt
+          uv pip install --python .venv/bin/python --no-deps -e .
+
+      - name: Import and example run without Lance installed
+        run: |
+          .venv/bin/python -c "from gr00t_bonsai import LowMemAdamW, CpuShadowEMA, OnlineTurboConfig; print(LowMemAdamW)"
+          .venv/bin/python examples/standalone_lowmem_adamw.py
+
+      - name: Lint
+        run: .venv/bin/ruff check src/ tests/ scripts/ examples/
+
+      - name: README numbers match results/
+        run: .venv/bin/python scripts/make_readme_results.py --check
+
+      - name: Run turbo CPU tests
+        run: |
+          .venv/bin/pytest -v \
+            tests/test_turbo_lowmem_adamw.py \
+            tests/test_turbo_ema.py \
+            tests/test_online_turbo.py \
+            tests/test_turbo_scripts.py \
+            tests/test_compat_shim.py
+
+  full-lance:
+    name: Full Suite (Lance + S3 + Spot Resume + Turbo)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Install FFmpeg (<8 for torchcodec)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
+
+      - name: Create venv and install full dependencies
+        run: |
+          uv venv --python 3.12 .venv
+          uv pip install --python .venv/bin/python \
+            --prerelease=allow \
+            --extra-index-url https://pypi.fury.io/lancedb/ \
+            --extra-index-url https://download.pytorch.org/whl/cpu \
+            --index-strategy unsafe-best-match \
+            "git+https://github.com/lancedb/lerobot-lancedb.git#egg=lerobot-lancedb[s3]" \
+            "lerobot[dataset]>=0.7.0" \
+            "lancedb>=0.42.0b26" \
+            torchcodec boto3 pandas pytest "moto[server]" av \
+            transformers accelerate psutil matplotlib
+          uv pip install --python .venv/bin/python --no-deps -e .
+
+      - name: Run full test suite
+        run: .venv/bin/pytest -v tests/

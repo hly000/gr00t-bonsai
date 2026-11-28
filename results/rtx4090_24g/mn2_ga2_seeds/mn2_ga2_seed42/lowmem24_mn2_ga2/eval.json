@@ -1,0 +1,921 @@
+{
+  "schema": 2,
+  "model_path": "/data/runs/podB/mn2_ga2_seed42/lowmem24_mn2_ga2/checkpoint-3000",
+  "suite": "libero_10",
+  "n_episodes_per_task": 10,
+  "seed_base": 20260,
+  "seeded": true,
+  "episode_runner": "one rollout process per episode (n_envs=1)",
+  "eval_wall_s": 545.77,
+  "total_episodes": 100,
+  "valid_episodes": 100,
+  "successes": 81,
+  "mean_success_rate": 0.81,
+  "ci95": [
+    0.7222,
+    0.8749
+  ],
+  "complete": true,
+  "tasks": [
+    {
+      "task": "libero_sim/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+      "n_episodes": 10,
+      "valid_episodes": 10,
+      "successes": 8,
+      "success_rate": 0.8,
+      "wall_s": 53.4,
+      "episodes": [
+        {
+          "success": false,
+          "wall_s": 42.31,
+          "returncode": 0,
+          "episode": 0,
+          "seed": 20260,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 29.6,
+          "returncode": 0,
+          "episode": 1,
+          "seed": 20261,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 29.93,
+          "returncode": 0,
+          "episode": 2,
+          "seed": 20262,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 26.23,
+          "returncode": 0,
+          "episode": 3,
+          "seed": 20263,
+          "attempts": 1
+        },
+        {
+          "success": false,
+          "wall_s": 42.18,
+          "returncode": 0,
+          "episode": 4,
+          "seed": 20264,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 27.33,
+          "returncode": 0,
+          "episode": 5,
+          "seed": 20265,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 23.81,
+          "returncode": 0,
+          "episode": 6,
+          "seed": 20266,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 26.07,
+          "returncode": 0,
+          "episode": 7,
+          "seed": 20267,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 21.56,
+          "returncode": 0,
+          "episode": 8,
+          "seed": 20268,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 21.47,
+          "returncode": 0,
+          "episode": 9,
+          "seed": 20269,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "task": "libero_sim/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+      "n_episodes": 10,
+      "valid_episodes": 10,
+      "successes": 9,
+      "success_rate": 0.9,
+      "wall_s": 49.47,
+      "episodes": [
+        {
+          "success": true,
+          "wall_s": 32.6,
+          "returncode": 0,
+          "episode": 0,
+          "seed": 21260,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 26.13,
+          "returncode": 0,
+          "episode": 1,
+          "seed": 21261,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 23.85,
+          "returncode": 0,
+          "episode": 2,
+          "seed": 21262,
+          "attempts": 1
+        },
+        {
+          "success": false,
+          "wall_s": 38.53,
+          "returncode": 0,
+          "episode": 3,
+          "seed": 21263,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 24.46,
+          "returncode": 0,
+          "episode": 4,
+          "seed": 21264,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 27.69,
+          "returncode": 0,
+          "episode": 5,
+          "seed": 21265,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 20.59,
+          "returncode": 0,
+          "episode": 6,
+          "seed": 21266,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 25.01,
+          "returncode": 0,
+          "episode": 7,
+          "seed": 21267,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 20.2,
+          "returncode": 0,
+          "episode": 8,
+          "seed": 21268,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 18.83,
+          "returncode": 0,
+          "episode": 9,
+          "seed": 21269,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "task": "libero_sim/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "n_episodes": 10,
+      "valid_episodes": 10,
+      "successes": 10,
+      "success_rate": 1.0,
+      "wall_s": 41.07,
+      "episodes": [
+        {
+          "success": true,
+          "wall_s": 22.81,
+          "returncode": 0,
+          "episode": 0,
+          "seed": 22260,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 23.14,
+          "returncode": 0,
+          "episode": 1,
+          "seed": 22261,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 23.36,
+          "returncode": 0,
+          "episode": 2,
+          "seed": 22262,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 24.02,
+          "returncode": 0,
+          "episode": 3,
+          "seed": 22263,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 31.66,
+          "returncode": 0,
+          "episode": 4,
+          "seed": 22264,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 22.28,
+          "returncode": 0,
+          "episode": 5,
+          "seed": 22265,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 17.45,
+          "returncode": 0,
+          "episode": 6,
+          "seed": 22266,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 18.2,
+          "returncode": 0,
+          "episode": 7,
+          "seed": 22267,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 17.52,
+          "returncode": 0,
+          "episode": 8,
+          "seed": 22268,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 17.71,
+          "returncode": 0,
+          "episode": 9,
+          "seed": 22269,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "task": "libero_sim/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+      "n_episodes": 10,
+      "valid_episodes": 10,
+      "successes": 9,
+      "success_rate": 0.9,
+      "wall_s": 41.95,
+      "episodes": [
+        {
+          "success": true,
+          "wall_s": 28.26,
+          "returncode": 0,
+          "episode": 0,
+          "seed": 23260,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 24.35,
+          "returncode": 0,
+          "episode": 1,
+          "seed": 23261,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 22.99,
+          "returncode": 0,
+          "episode": 2,
+          "seed": 23262,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 22.26,
+          "returncode": 0,
+          "episode": 3,
+          "seed": 23263,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 23.27,
+          "returncode": 0,
+          "episode": 4,
+          "seed": 23264,
+          "attempts": 1
+        },
+        {
+          "success": false,
+          "wall_s": 35.56,
+          "returncode": 0,
+          "episode": 5,
+          "seed": 23265,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 17.91,
+          "returncode": 0,
+          "episode": 6,
+          "seed": 23266,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 18.82,
+          "returncode": 0,
+          "episode": 7,
+          "seed": 23267,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 18.21,
+          "returncode": 0,
+          "episode": 8,
+          "seed": 23268,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 17.6,
+          "returncode": 0,
+          "episode": 9,
+          "seed": 23269,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "task": "libero_sim/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate",
+      "n_episodes": 10,
+      "valid_episodes": 10,
+      "successes": 7,
+      "success_rate": 0.7,
+      "wall_s": 63.5,
+      "episodes": [
+        {
+          "success": false,
+          "wall_s": 48.32,
+          "returncode": 0,
+          "episode": 0,
+          "seed": 24260,
+          "attempts": 1
+        },
+        {
+          "success": false,
+          "wall_s": 49.21,
+          "returncode": 0,
+          "episode": 1,
+          "seed": 24261,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 24.71,
+          "returncode": 0,
+          "episode": 2,
+          "seed": 24262,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 33.47,
+          "returncode": 0,
+          "episode": 3,
+          "seed": 24263,
+          "attempts": 1
+        },
+        {
+          "success": false,
+          "wall_s": 49.26,
+          "returncode": 0,
+          "episode": 4,
+          "seed": 24264,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 26.35,
+          "returncode": 0,
+          "episode": 5,
+          "seed": 24265,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 23.21,
+          "returncode": 0,
+          "episode": 6,
+          "seed": 24266,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 24.03,
+          "returncode": 0,
+          "episode": 7,
+          "seed": 24267,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 19.94,
+          "returncode": 0,
+          "episode": 8,
+          "seed": 24268,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 15.59,
+          "returncode": 0,
+          "episode": 9,
+          "seed": 24269,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "task": "libero_sim/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "n_episodes": 10,
+      "valid_episodes": 10,
+      "successes": 10,
+      "success_rate": 1.0,
+      "wall_s": 35.03,
+      "episodes": [
+        {
+          "success": true,
+          "wall_s": 18.96,
+          "returncode": 0,
+          "episode": 0,
+          "seed": 25260,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 19.73,
+          "returncode": 0,
+          "episode": 1,
+          "seed": 25261,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 19.5,
+          "returncode": 0,
+          "episode": 2,
+          "seed": 25262,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 18.34,
+          "returncode": 0,
+          "episode": 3,
+          "seed": 25263,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 19.93,
+          "returncode": 0,
+          "episode": 4,
+          "seed": 25264,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 19.12,
+          "returncode": 0,
+          "episode": 5,
+          "seed": 25265,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 14.1,
+          "returncode": 0,
+          "episode": 6,
+          "seed": 25266,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 15.81,
+          "returncode": 0,
+          "episode": 7,
+          "seed": 25267,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 15.92,
+          "returncode": 0,
+          "episode": 8,
+          "seed": 25268,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 15.07,
+          "returncode": 0,
+          "episode": 9,
+          "seed": 25269,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "task": "libero_sim/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+      "n_episodes": 10,
+      "valid_episodes": 10,
+      "successes": 9,
+      "success_rate": 0.9,
+      "wall_s": 56.87,
+      "episodes": [
+        {
+          "success": true,
+          "wall_s": 43.63,
+          "returncode": 0,
+          "episode": 0,
+          "seed": 26260,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 30.22,
+          "returncode": 0,
+          "episode": 1,
+          "seed": 26261,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 25.72,
+          "returncode": 0,
+          "episode": 2,
+          "seed": 26262,
+          "attempts": 1
+        },
+        {
+          "success": false,
+          "wall_s": 43.99,
+          "returncode": 0,
+          "episode": 3,
+          "seed": 26263,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 24.91,
+          "returncode": 0,
+          "episode": 4,
+          "seed": 26264,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 33.8,
+          "returncode": 0,
+          "episode": 5,
+          "seed": 26265,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 19.85,
+          "returncode": 0,
+          "episode": 6,
+          "seed": 26266,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 20.73,
+          "returncode": 0,
+          "episode": 7,
+          "seed": 26267,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 18.99,
+          "returncode": 0,
+          "episode": 8,
+          "seed": 26268,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 23.07,
+          "returncode": 0,
+          "episode": 9,
+          "seed": 26269,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "task": "libero_sim/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",
+      "n_episodes": 10,
+      "valid_episodes": 10,
+      "successes": 5,
+      "success_rate": 0.5,
+      "wall_s": 59.35,
+      "episodes": [
+        {
+          "success": true,
+          "wall_s": 24.49,
+          "returncode": 0,
+          "episode": 0,
+          "seed": 27260,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 23.37,
+          "returncode": 0,
+          "episode": 1,
+          "seed": 27261,
+          "attempts": 1
+        },
+        {
+          "success": false,
+          "wall_s": 44.43,
+          "returncode": 0,
+          "episode": 2,
+          "seed": 27262,
+          "attempts": 1
+        },
+        {
+          "success": false,
+          "wall_s": 44.02,
+          "returncode": 0,
+          "episode": 3,
+          "seed": 27263,
+          "attempts": 1
+        },
+        {
+          "success": false,
+          "wall_s": 44.72,
+          "returncode": 0,
+          "episode": 4,
+          "seed": 27264,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 24.09,
+          "returncode": 0,
+          "episode": 5,
+          "seed": 27265,
+          "attempts": 1
+        },
+        {
+          "success": false,
+          "wall_s": 33.84,
+          "returncode": 0,
+          "episode": 6,
+          "seed": 27266,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 22.22,
+          "returncode": 0,
+          "episode": 7,
+          "seed": 27267,
+          "attempts": 1
+        },
+        {
+          "success": false,
+          "wall_s": 33.19,
+          "returncode": 0,
+          "episode": 8,
+          "seed": 27268,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 15.34,
+          "returncode": 0,
+          "episode": 9,
+          "seed": 27269,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "task": "libero_sim/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+      "n_episodes": 10,
+      "valid_episodes": 10,
+      "successes": 8,
+      "success_rate": 0.8,
+      "wall_s": 59.31,
+      "episodes": [
+        {
+          "success": true,
+          "wall_s": 32.68,
+          "returncode": 0,
+          "episode": 0,
+          "seed": 28260,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 29.69,
+          "returncode": 0,
+          "episode": 1,
+          "seed": 28261,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 37.84,
+          "returncode": 0,
+          "episode": 2,
+          "seed": 28262,
+          "attempts": 1
+        },
+        {
+          "success": false,
+          "wall_s": 39.54,
+          "returncode": 0,
+          "episode": 3,
+          "seed": 28263,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 28.16,
+          "returncode": 0,
+          "episode": 4,
+          "seed": 28264,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 34.26,
+          "returncode": 0,
+          "episode": 5,
+          "seed": 28265,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 21.79,
+          "returncode": 0,
+          "episode": 6,
+          "seed": 28266,
+          "attempts": 1
+        },
+        {
+          "success": false,
+          "wall_s": 29.08,
+          "returncode": 0,
+          "episode": 7,
+          "seed": 28267,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 26.63,
+          "returncode": 0,
+          "episode": 8,
+          "seed": 28268,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 20.51,
+          "returncode": 0,
+          "episode": 9,
+          "seed": 28269,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "task": "libero_sim/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+      "n_episodes": 10,
+      "valid_episodes": 10,
+      "successes": 6,
+      "success_rate": 0.6,
+      "wall_s": 64.18,
+      "episodes": [
+        {
+          "success": false,
+          "wall_s": 44.36,
+          "returncode": 0,
+          "episode": 0,
+          "seed": 29260,
+          "attempts": 1
+        },
+        {
+          "success": false,
+          "wall_s": 41.86,
+          "returncode": 0,
+          "episode": 1,
+          "seed": 29261,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 25.32,
+          "returncode": 0,
+          "episode": 2,
+          "seed": 29262,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 24.72,
+          "returncode": 0,
+          "episode": 3,
+          "seed": 29263,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 23.37,
+          "returncode": 0,
+          "episode": 4,
+          "seed": 29264,
+          "attempts": 1
+        },
+        {
+          "success": false,
+          "wall_s": 44.14,
+          "returncode": 0,
+          "episode": 5,
+          "seed": 29265,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 22.74,
+          "returncode": 0,
+          "episode": 6,
+          "seed": 29266,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 21.9,
+          "returncode": 0,
+          "episode": 7,
+          "seed": 29267,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 21.67,
+          "returncode": 0,
+          "episode": 8,
+          "seed": 29268,
+          "attempts": 1
+        },
+        {
+          "success": false,
+          "wall_s": 22.32,
+          "returncode": 0,
+          "episode": 9,
+          "seed": 29269,
+          "attempts": 1
+        }
+      ]
+    }
+  ]
+}

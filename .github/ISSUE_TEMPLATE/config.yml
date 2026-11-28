@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Benchmarks & Reproduction Guide
+    url: https://github.com/hly000/gr00t-bonsai/blob/main/docs/BENCHMARKS.md
+    about: Check measured RTX 4090 / L4 / A100 numbers and reproduction commands first.

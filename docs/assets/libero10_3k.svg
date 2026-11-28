@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 484" width="840" height="484" role="img" aria-label="LIBERO-10 success rate after 3,000 training steps, one row per training run">
+<rect width="840" height="484" rx="8" fill="#fcfcfb"/>
+<text x="20" y="28" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#0b0b0b">LIBERO-10 success after 3,000 steps</text>
+<text x="20" y="47" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#52514e">One row per training run. 100 seeded episodes each; bars are Wilson 95 % intervals.</text>
+<circle cx="25" cy="62" r="5" fill="#eb6834"/>
+<text x="35" y="66" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#52514e">Stock fp32, A100 40 GB</text>
+<circle cx="209" cy="62" r="5" fill="#2a78d6"/>
+<text x="219" y="66" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#52514e">This repo K=1, 24 GB</text>
+<circle cx="379" cy="62" r="5" fill="#0f9d58"/>
+<text x="389" y="66" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#52514e">This repo K=2, 24 GB</text>
+<line x1="325.0" y1="78" x2="325.0" y2="438" stroke="#e1e0d9" stroke-width="1"/>
+<text x="325.0" y="456" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#898781" text-anchor="middle">0%</text>
+<line x1="436.2" y1="78" x2="436.2" y2="438" stroke="#e1e0d9" stroke-width="1"/>
+<text x="436.2" y="456" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#898781" text-anchor="middle">25%</text>
+<line x1="547.5" y1="78" x2="547.5" y2="438" stroke="#e1e0d9" stroke-width="1"/>
+<text x="547.5" y="456" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#898781" text-anchor="middle">50%</text>
+<line x1="658.8" y1="78" x2="658.8" y2="438" stroke="#e1e0d9" stroke-width="1"/>
+<text x="658.8" y="456" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#898781" text-anchor="middle">75%</text>
+<line x1="770.0" y1="78" x2="770.0" y2="438" stroke="#e1e0d9" stroke-width="1"/>
+<text x="770.0" y="456" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#898781" text-anchor="middle">100%</text>
+<text x="313" y="97.0" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#0b0b0b" text-anchor="end">B0 32x1 · A100 · seed 42</text>
+<line x1="617.3" y1="93.0" x2="691.9" y2="93.0" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/>
+<circle cx="658.8" cy="93.0" r="5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<text x="782" y="97.0" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#0b0b0b">75/100</text>
+<text x="313" y="127.0" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#0b0b0b" text-anchor="end">B0 32x1 · A100 · seed 100</text>
+<line x1="580.0" y1="123.0" x2="660.7" y2="123.0" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/>
+<circle cx="623.2" cy="123.0" r="5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<text x="782" y="127.0" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#0b0b0b">67/100</text>
+<text x="313" y="157.0" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#0b0b0b" text-anchor="end">B0 32x1 · A100 · seed 200</text>
+<line x1="617.3" y1="153.0" x2="691.9" y2="153.0" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/>
+<circle cx="658.8" cy="153.0" r="5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<text x="782" y="157.0" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#0b0b0b">75/100</text>
+<text x="313" y="187.0" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#0b0b0b" text-anchor="end">B0 + K=2 32x2 · A100 · seed 42</text>
+<line x1="656.3" y1="183.0" x2="721.5" y2="183.0" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/>
+<circle cx="694.3" cy="183.0" r="5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<text x="782" y="187.0" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#0b0b0b">83/100</text>
+<text x="313" y="217.0" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#0b0b0b" text-anchor="end">lowmem24_b32 32x1 · RTX 4090 · seed 42</text>
+<line x1="589.2" y1="213.0" x2="668.6" y2="213.0" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<circle cx="632.0" cy="213.0" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="782" y="217.0" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#0b0b0b">69/100</text>
+<text x="313" y="247.0" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#0b0b0b" text-anchor="end">lowmem24_b32 32x1 · RTX 4090 · seed 100</text>
+<line x1="593.8" y1="243.0" x2="672.6" y2="243.0" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<circle cx="636.5" cy="243.0" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="782" y="247.0" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#0b0b0b">70/100</text>
+<text x="313" y="277.0" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#0b0b0b" text-anchor="end">lowmem24_b32 32x1 · RTX 4090 · seed 200</text>
+<line x1="626.9" y1="273.0" x2="699.5" y2="273.0" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<circle cx="667.7" cy="273.0" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="782" y="277.0" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#0b0b0b">77/100</text>
+<text x="313" y="307.0" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#0b0b0b" text-anchor="end">lowmem24_b32 32x1 · L4 · seed 42</text>
+<line x1="593.8" y1="303.0" x2="672.6" y2="303.0" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<circle cx="636.5" cy="303.0" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="782" y="307.0" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#0b0b0b">70/100</text>
+<text x="313" y="337.0" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#0b0b0b" text-anchor="end">lowmem24_mn2_ga2 32x2 · RTX 4090 · seed 42</text>
+<line x1="646.4" y1="333.0" x2="714.3" y2="333.0" stroke="#0f9d58" stroke-width="2" stroke-linecap="round"/>
+<circle cx="685.5" cy="333.0" r="5" fill="#0f9d58" stroke="#fcfcfb" stroke-width="2"/>
+<text x="782" y="337.0" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#0b0b0b">81/100</text>
+<text x="313" y="367.0" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#0b0b0b" text-anchor="end">lowmem24_mn2_ga2 32x2 · RTX 4090 · seed 100</text>
+<line x1="671.5" y1="363.0" x2="732.1" y2="363.0" stroke="#0f9d58" stroke-width="2" stroke-linecap="round"/>
+<circle cx="707.7" cy="363.0" r="5" fill="#0f9d58" stroke="#fcfcfb" stroke-width="2"/>
+<text x="782" y="367.0" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#0b0b0b">86/100</text>
+<text x="313" y="397.0" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#0b0b0b" text-anchor="end">lowmem24_mn2_ga2 32x2 · RTX 4090 · seed 200</text>
+<line x1="661.3" y1="393.0" x2="725.1" y2="393.0" stroke="#0f9d58" stroke-width="2" stroke-linecap="round"/>
+<circle cx="698.8" cy="393.0" r="5" fill="#0f9d58" stroke="#fcfcfb" stroke-width="2"/>
+<text x="782" y="397.0" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#0b0b0b">84/100</text>
+<text x="313" y="427.0" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#0b0b0b" text-anchor="end">lowmem24_mn2_ga2 32x2 · L4 · seed 42</text>
+<line x1="671.5" y1="423.0" x2="732.1" y2="423.0" stroke="#0f9d58" stroke-width="2" stroke-linecap="round"/>
+<circle cx="707.7" cy="423.0" r="5" fill="#0f9d58" stroke="#fcfcfb" stroke-width="2"/>
+<text x="782" y="427.0" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#0b0b0b">86/100</text>
+<text x="20" y="476" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#898781">Source: docs/RESULTS.md (scripts/make_readme_results.py). 4090/L4 and A100 runs were evaluated on different machines.</text>
+</svg>

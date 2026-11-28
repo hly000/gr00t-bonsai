@@ -1,0 +1,1 @@
+{"mode":"mn2_fp32","train_wall_s":2353,"global_batch_size":32,"grad_accum":1,"multi_noise":2,"optimizer":"native","lowmem_comp":"bf16","bf16_weights":0,"keep_norm_fp32":0,"fused_clip":0,"grad_ckpt_head":0,"ema_decay":0,"compile_head":0,"train_seed":42}

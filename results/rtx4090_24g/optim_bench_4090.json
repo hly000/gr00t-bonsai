@@ -1,0 +1,135 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "torch": "2.9.0+cu128",
+  "shapes_from": "nvidia/GR00T-N1.7-3B",
+  "tensors": 537,
+  "params": 1620515968,
+  "results": {
+    "adamw_bf16": {
+      "tensors": 537,
+      "params": 1620515968,
+      "step_ms": 59.68,
+      "step_wall_ms": 59.7,
+      "weights_plus_state_gb": 9.067,
+      "weights_plus_state_bytes_per_param": 6.008,
+      "with_grad_bytes_per_param": 8.008,
+      "peak_alloc_gb": 12.115,
+      "est_traffic_bytes_per_param": 14,
+      "effective_bw_gb_s": 380.1
+    },
+    "lowmem_bf16": {
+      "tensors": 537,
+      "params": 1620515968,
+      "step_ms": 25.82,
+      "step_wall_ms": 25.83,
+      "weights_plus_state_gb": 9.17,
+      "weights_plus_state_bytes_per_param": 6.076,
+      "with_grad_bytes_per_param": 8.076,
+      "peak_alloc_gb": 12.217,
+      "est_traffic_bytes_per_param": 14,
+      "effective_bw_gb_s": 878.8
+    },
+    "lowmem_int8": {
+      "tensors": 537,
+      "params": 1620515968,
+      "step_ms": 22.35,
+      "step_wall_ms": 22.37,
+      "weights_plus_state_gb": 7.656,
+      "weights_plus_state_bytes_per_param": 5.073,
+      "with_grad_bytes_per_param": 7.073,
+      "peak_alloc_gb": 10.703,
+      "est_traffic_bytes_per_param": 12,
+      "effective_bw_gb_s": 870.2
+    },
+    "lowmem_bf16_1t": {
+      "tensors": 1,
+      "params": 1620515968,
+      "step_ms": 25.0,
+      "step_wall_ms": 25.08,
+      "weights_plus_state_gb": 9.15,
+      "weights_plus_state_bytes_per_param": 6.063,
+      "with_grad_bytes_per_param": 8.063,
+      "peak_alloc_gb": 15.187,
+      "est_traffic_bytes_per_param": 14,
+      "effective_bw_gb_s": 907.6
+    },
+    "lowmem_fp32": {
+      "tensors": 537,
+      "params": 1620515968,
+      "step_ms": 29.02,
+      "step_wall_ms": 29.05,
+      "weights_plus_state_gb": 9.171,
+      "weights_plus_state_bytes_per_param": 6.077,
+      "with_grad_bytes_per_param": 10.077,
+      "peak_alloc_gb": 15.265,
+      "est_traffic_bytes_per_param": 16,
+      "effective_bw_gb_s": 893.4
+    },
+    "flash_adamw_24": {
+      "tensors": 537,
+      "params": 1620515968,
+      "step_ms": 23.18,
+      "step_wall_ms": 23.2,
+      "weights_plus_state_gb": 7.759,
+      "weights_plus_state_bytes_per_param": 5.141,
+      "with_grad_bytes_per_param": 7.141,
+      "peak_alloc_gb": 10.805,
+      "est_traffic_bytes_per_param": 12,
+      "effective_bw_gb_s": 838.9
+    },
+    "flash_adamw_32": {
+      "tensors": 537,
+      "params": 1620515968,
+      "step_ms": 26.99,
+      "step_wall_ms": 27.01,
+      "weights_plus_state_gb": 9.261,
+      "weights_plus_state_bytes_per_param": 6.137,
+      "with_grad_bytes_per_param": 8.137,
+      "peak_alloc_gb": 12.309,
+      "est_traffic_bytes_per_param": 14,
+      "effective_bw_gb_s": 840.7
+    },
+    "bnb8bit_bf16": {
+      "tensors": 537,
+      "params": 1620515968,
+      "step_ms": 42.91,
+      "step_wall_ms": 42.92,
+      "weights_plus_state_gb": 6.111,
+      "weights_plus_state_bytes_per_param": 4.049,
+      "with_grad_bytes_per_param": 6.049,
+      "peak_alloc_gb": 9.158,
+      "est_traffic_bytes_per_param": 10,
+      "effective_bw_gb_s": 377.7
+    },
+    "bnb8bit_fp32": {
+      "tensors": 537,
+      "params": 1620515968,
+      "step_ms": 47.9,
+      "step_wall_ms": 47.93,
+      "weights_plus_state_gb": 9.127,
+      "weights_plus_state_bytes_per_param": 6.047,
+      "with_grad_bytes_per_param": 10.047,
+      "peak_alloc_gb": 15.221,
+      "est_traffic_bytes_per_param": 16,
+      "effective_bw_gb_s": 541.3
+    },
+    "torchao_8bit_fp32": {
+      "skipped": "torchao not installed"
+    },
+    "adamw_fp32": {
+      "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 16.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 15.75 MiB is free. Including non-PyTorch memory, this process has 23.49 GiB memory in use. Of the allocated memory 22.75 GiB is allocated by PyTorch, and 316.39 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+    }
+  },
+  "triton": "3.5.0",
+  "bitsandbytes": "0.50.2",
+  "torchao": "unavailable: ModuleNotFoundError",
+  "flashoptim": "0.1.4",
+  "gate_g1": {
+    "flash24_ms": 23.18,
+    "flash24_bytes_with_grad": 7.141,
+    "lowmem_ms": 25.82,
+    "lowmem_bytes_with_grad": 8.076,
+    "branch": "UNDECIDED",
+    "why": "FlashAdamW-24 is faster (23.18 vs 25.82 ms) but misses the A thresholds"
+  }
+}

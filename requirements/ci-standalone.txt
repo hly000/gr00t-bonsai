@@ -1,0 +1,12 @@
+# Exact versions the standalone (no-Lance) CPU tests were last run with.
+# Regenerate after changing them:  pip freeze | grep -iE '^(torch|numpy|pytest|ruff|transformers|accelerate|psutil|safetensors)=='
+# GPU training uses the PyTorch build of your Isaac-GR00T environment; the published runs
+# used torch 2.8.0+cu128 (L4) and 2.9.0+cu128 (A100).
+accelerate==1.16.0
+numpy==2.5.5
+psutil==7.2.2
+pytest==9.2.0
+ruff==0.17.6
+safetensors==0.8.0
+torch==2.15.0
+transformers==5.24.1

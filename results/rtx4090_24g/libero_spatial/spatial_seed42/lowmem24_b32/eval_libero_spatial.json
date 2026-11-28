@@ -1,0 +1,921 @@
+{
+  "schema": 2,
+  "model_path": "/data/runs/podB/spatial_seed42/lowmem24_b32/checkpoint-3000",
+  "suite": "libero_spatial",
+  "n_episodes_per_task": 10,
+  "seed_base": 20260,
+  "seeded": true,
+  "episode_runner": "one rollout process per episode (n_envs=1)",
+  "eval_wall_s": 378.87,
+  "total_episodes": 100,
+  "valid_episodes": 100,
+  "successes": 96,
+  "mean_success_rate": 0.96,
+  "ci95": [
+    0.9016,
+    0.9843
+  ],
+  "complete": true,
+  "tasks": [
+    {
+      "task": "libero_sim/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "n_episodes": 10,
+      "valid_episodes": 10,
+      "successes": 10,
+      "success_rate": 1.0,
+      "wall_s": 32.85,
+      "episodes": [
+        {
+          "success": true,
+          "wall_s": 18.82,
+          "returncode": 0,
+          "episode": 0,
+          "seed": 20260,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 19.41,
+          "returncode": 0,
+          "episode": 1,
+          "seed": 20261,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 19.52,
+          "returncode": 0,
+          "episode": 2,
+          "seed": 20262,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 18.12,
+          "returncode": 0,
+          "episode": 3,
+          "seed": 20263,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 19.22,
+          "returncode": 0,
+          "episode": 4,
+          "seed": 20264,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 18.52,
+          "returncode": 0,
+          "episode": 5,
+          "seed": 20265,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 13.4,
+          "returncode": 0,
+          "episode": 6,
+          "seed": 20266,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 14.33,
+          "returncode": 0,
+          "episode": 7,
+          "seed": 20267,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 13.12,
+          "returncode": 0,
+          "episode": 8,
+          "seed": 20268,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 12.93,
+          "returncode": 0,
+          "episode": 9,
+          "seed": 20269,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "task": "libero_sim/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+      "n_episodes": 10,
+      "valid_episodes": 10,
+      "successes": 10,
+      "success_rate": 1.0,
+      "wall_s": 31.9,
+      "episodes": [
+        {
+          "success": true,
+          "wall_s": 17.67,
+          "returncode": 0,
+          "episode": 0,
+          "seed": 21260,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 17.05,
+          "returncode": 0,
+          "episode": 1,
+          "seed": 21261,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 19.45,
+          "returncode": 0,
+          "episode": 2,
+          "seed": 21262,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 17.26,
+          "returncode": 0,
+          "episode": 3,
+          "seed": 21263,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 16.29,
+          "returncode": 0,
+          "episode": 4,
+          "seed": 21264,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 16.67,
+          "returncode": 0,
+          "episode": 5,
+          "seed": 21265,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 14.54,
+          "returncode": 0,
+          "episode": 6,
+          "seed": 21266,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 14.76,
+          "returncode": 0,
+          "episode": 7,
+          "seed": 21267,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 14.55,
+          "returncode": 0,
+          "episode": 8,
+          "seed": 21268,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 14.64,
+          "returncode": 0,
+          "episode": 9,
+          "seed": 21269,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "task": "libero_sim/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "n_episodes": 10,
+      "valid_episodes": 10,
+      "successes": 9,
+      "success_rate": 0.9,
+      "wall_s": 45.35,
+      "episodes": [
+        {
+          "success": true,
+          "wall_s": 17.89,
+          "returncode": 0,
+          "episode": 0,
+          "seed": 22260,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 17.33,
+          "returncode": 0,
+          "episode": 1,
+          "seed": 22261,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 16.65,
+          "returncode": 0,
+          "episode": 2,
+          "seed": 22262,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 17.75,
+          "returncode": 0,
+          "episode": 3,
+          "seed": 22263,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 17.67,
+          "returncode": 0,
+          "episode": 4,
+          "seed": 22264,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 16.85,
+          "returncode": 0,
+          "episode": 5,
+          "seed": 22265,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 14.09,
+          "returncode": 0,
+          "episode": 6,
+          "seed": 22266,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 14.18,
+          "returncode": 0,
+          "episode": 7,
+          "seed": 22267,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 13.89,
+          "returncode": 0,
+          "episode": 8,
+          "seed": 22268,
+          "attempts": 1
+        },
+        {
+          "success": false,
+          "wall_s": 27.68,
+          "returncode": 0,
+          "episode": 9,
+          "seed": 22269,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "task": "libero_sim/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+      "n_episodes": 10,
+      "valid_episodes": 10,
+      "successes": 10,
+      "success_rate": 1.0,
+      "wall_s": 29.46,
+      "episodes": [
+        {
+          "success": true,
+          "wall_s": 16.49,
+          "returncode": 0,
+          "episode": 0,
+          "seed": 23260,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 15.78,
+          "returncode": 0,
+          "episode": 1,
+          "seed": 23261,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 14.57,
+          "returncode": 0,
+          "episode": 2,
+          "seed": 23262,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 16.47,
+          "returncode": 0,
+          "episode": 3,
+          "seed": 23263,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 16.48,
+          "returncode": 0,
+          "episode": 4,
+          "seed": 23264,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 15.34,
+          "returncode": 0,
+          "episode": 5,
+          "seed": 23265,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 14.02,
+          "returncode": 0,
+          "episode": 6,
+          "seed": 23266,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 13.52,
+          "returncode": 0,
+          "episode": 7,
+          "seed": 23267,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 13.22,
+          "returncode": 0,
+          "episode": 8,
+          "seed": 23268,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 12.99,
+          "returncode": 0,
+          "episode": 9,
+          "seed": 23269,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "task": "libero_sim/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+      "n_episodes": 10,
+      "valid_episodes": 10,
+      "successes": 10,
+      "success_rate": 1.0,
+      "wall_s": 33.95,
+      "episodes": [
+        {
+          "success": true,
+          "wall_s": 18.47,
+          "returncode": 0,
+          "episode": 0,
+          "seed": 24260,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 19.26,
+          "returncode": 0,
+          "episode": 1,
+          "seed": 24261,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 18.27,
+          "returncode": 0,
+          "episode": 2,
+          "seed": 24262,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 18.84,
+          "returncode": 0,
+          "episode": 3,
+          "seed": 24263,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 19.21,
+          "returncode": 0,
+          "episode": 4,
+          "seed": 24264,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 17.95,
+          "returncode": 0,
+          "episode": 5,
+          "seed": 24265,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 15.17,
+          "returncode": 0,
+          "episode": 6,
+          "seed": 24266,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 15.38,
+          "returncode": 0,
+          "episode": 7,
+          "seed": 24267,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 15.49,
+          "returncode": 0,
+          "episode": 8,
+          "seed": 24268,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 15.05,
+          "returncode": 0,
+          "episode": 9,
+          "seed": 24269,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "task": "libero_sim/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+      "n_episodes": 10,
+      "valid_episodes": 10,
+      "successes": 8,
+      "success_rate": 0.8,
+      "wall_s": 49.47,
+      "episodes": [
+        {
+          "success": true,
+          "wall_s": 16.3,
+          "returncode": 0,
+          "episode": 0,
+          "seed": 25260,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 16.33,
+          "returncode": 0,
+          "episode": 1,
+          "seed": 25261,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 16.8,
+          "returncode": 0,
+          "episode": 2,
+          "seed": 25262,
+          "attempts": 1
+        },
+        {
+          "success": false,
+          "wall_s": 35.73,
+          "returncode": 0,
+          "episode": 3,
+          "seed": 25263,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 17.03,
+          "returncode": 0,
+          "episode": 4,
+          "seed": 25264,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 17.29,
+          "returncode": 0,
+          "episode": 5,
+          "seed": 25265,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 15.0,
+          "returncode": 0,
+          "episode": 6,
+          "seed": 25266,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 15.34,
+          "returncode": 0,
+          "episode": 7,
+          "seed": 25267,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 14.95,
+          "returncode": 0,
+          "episode": 8,
+          "seed": 25268,
+          "attempts": 1
+        },
+        {
+          "success": false,
+          "wall_s": 32.44,
+          "returncode": 0,
+          "episode": 9,
+          "seed": 25269,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "task": "libero_sim/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "n_episodes": 10,
+      "valid_episodes": 10,
+      "successes": 9,
+      "success_rate": 0.9,
+      "wall_s": 36.01,
+      "episodes": [
+        {
+          "success": true,
+          "wall_s": 18.06,
+          "returncode": 0,
+          "episode": 0,
+          "seed": 26260,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 17.56,
+          "returncode": 0,
+          "episode": 1,
+          "seed": 26261,
+          "attempts": 1
+        },
+        {
+          "success": false,
+          "wall_s": 36.01,
+          "returncode": 0,
+          "episode": 2,
+          "seed": 26262,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 18.6,
+          "returncode": 0,
+          "episode": 3,
+          "seed": 26263,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 18.24,
+          "returncode": 0,
+          "episode": 4,
+          "seed": 26264,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 18.33,
+          "returncode": 0,
+          "episode": 5,
+          "seed": 26265,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 15.92,
+          "returncode": 0,
+          "episode": 6,
+          "seed": 26266,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 15.13,
+          "returncode": 0,
+          "episode": 7,
+          "seed": 26267,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 15.78,
+          "returncode": 0,
+          "episode": 8,
+          "seed": 26268,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 15.38,
+          "returncode": 0,
+          "episode": 9,
+          "seed": 26269,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "task": "libero_sim/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+      "n_episodes": 10,
+      "valid_episodes": 10,
+      "successes": 10,
+      "success_rate": 1.0,
+      "wall_s": 32.17,
+      "episodes": [
+        {
+          "success": true,
+          "wall_s": 16.78,
+          "returncode": 0,
+          "episode": 0,
+          "seed": 27260,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 18.84,
+          "returncode": 0,
+          "episode": 1,
+          "seed": 27261,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 18.66,
+          "returncode": 0,
+          "episode": 2,
+          "seed": 27262,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 17.72,
+          "returncode": 0,
+          "episode": 3,
+          "seed": 27263,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 17.27,
+          "returncode": 0,
+          "episode": 4,
+          "seed": 27264,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 17.83,
+          "returncode": 0,
+          "episode": 5,
+          "seed": 27265,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 14.58,
+          "returncode": 0,
+          "episode": 6,
+          "seed": 27266,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 14.29,
+          "returncode": 0,
+          "episode": 7,
+          "seed": 27267,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 14.19,
+          "returncode": 0,
+          "episode": 8,
+          "seed": 27268,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 14.34,
+          "returncode": 0,
+          "episode": 9,
+          "seed": 27269,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "task": "libero_sim/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+      "n_episodes": 10,
+      "valid_episodes": 10,
+      "successes": 10,
+      "success_rate": 1.0,
+      "wall_s": 31.6,
+      "episodes": [
+        {
+          "success": true,
+          "wall_s": 16.76,
+          "returncode": 0,
+          "episode": 0,
+          "seed": 28260,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 17.91,
+          "returncode": 0,
+          "episode": 1,
+          "seed": 28261,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 16.58,
+          "returncode": 0,
+          "episode": 2,
+          "seed": 28262,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 17.25,
+          "returncode": 0,
+          "episode": 3,
+          "seed": 28263,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 17.23,
+          "returncode": 0,
+          "episode": 4,
+          "seed": 28264,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 16.54,
+          "returncode": 0,
+          "episode": 5,
+          "seed": 28265,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 13.65,
+          "returncode": 0,
+          "episode": 6,
+          "seed": 28266,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 13.93,
+          "returncode": 0,
+          "episode": 7,
+          "seed": 28267,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 13.93,
+          "returncode": 0,
+          "episode": 8,
+          "seed": 28268,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 14.37,
+          "returncode": 0,
+          "episode": 9,
+          "seed": 28269,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "task": "libero_sim/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+      "n_episodes": 10,
+      "valid_episodes": 10,
+      "successes": 10,
+      "success_rate": 1.0,
+      "wall_s": 33.51,
+      "episodes": [
+        {
+          "success": true,
+          "wall_s": 18.44,
+          "returncode": 0,
+          "episode": 0,
+          "seed": 29260,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 18.73,
+          "returncode": 0,
+          "episode": 1,
+          "seed": 29261,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 19.11,
+          "returncode": 0,
+          "episode": 2,
+          "seed": 29262,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 20.23,
+          "returncode": 0,
+          "episode": 3,
+          "seed": 29263,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 17.65,
+          "returncode": 0,
+          "episode": 4,
+          "seed": 29264,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 17.97,
+          "returncode": 0,
+          "episode": 5,
+          "seed": 29265,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 14.78,
+          "returncode": 0,
+          "episode": 6,
+          "seed": 29266,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 15.12,
+          "returncode": 0,
+          "episode": 7,
+          "seed": 29267,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 15.07,
+          "returncode": 0,
+          "episode": 8,
+          "seed": 29268,
+          "attempts": 1
+        },
+        {
+          "success": true,
+          "wall_s": 14.41,
+          "returncode": 0,
+          "episode": 9,
+          "seed": 29269,
+          "attempts": 1
+        }
+      ]
+    }
+  ]
+}

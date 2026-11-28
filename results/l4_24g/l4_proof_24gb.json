@@ -1,0 +1,57 @@
+[
+  {
+    "mode": "stock_ga2",
+    "status": "OOM",
+    "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 22.03 GiB of which 7.12 MiB is free. Process 1 has 22.02 GiB memory in use. Of the allocated memo"
+  },
+  {
+    "mode": "b16_k1_fp32",
+    "status": "OOM",
+    "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 22.03 GiB of which 11.12 MiB is free. Process 1 has 22.02 GiB memory in use. Of the allocated mem"
+  },
+  {
+    "mode": "b16_k1_flash",
+    "status": "PASS",
+    "steps": 30,
+    "median_step_ms": 748.4,
+    "peak_gpu_gb": 15.28,
+    "cuda_peak_alloc_gb": 14.28,
+    "final_loss": 1.1774
+  },
+  {
+    "mode": "mn2_flash",
+    "status": "PASS",
+    "steps": 30,
+    "median_step_ms": 887.5,
+    "peak_gpu_gb": 16.9,
+    "cuda_peak_alloc_gb": 16.28,
+    "final_loss": 1.2473
+  },
+  {
+    "mode": "b16_k1",
+    "status": "PASS",
+    "steps": 30,
+    "median_step_ms": 760.0,
+    "peak_gpu_gb": 16.65,
+    "cuda_peak_alloc_gb": 15.69,
+    "final_loss": 1.1857
+  },
+  {
+    "mode": "mn2",
+    "status": "PASS",
+    "steps": 30,
+    "median_step_ms": 894.3,
+    "peak_gpu_gb": 18.28,
+    "cuda_peak_alloc_gb": 17.69,
+    "final_loss": 1.2482
+  },
+  {
+    "mode": "b16_k1_bnb8bit_fp32",
+    "status": "PASS",
+    "steps": 30,
+    "median_step_ms": 955.3,
+    "peak_gpu_gb": 20.05,
+    "cuda_peak_alloc_gb": 18.67,
+    "final_loss": 1.2448
+  }
+]

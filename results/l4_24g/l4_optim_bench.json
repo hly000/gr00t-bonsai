@@ -1,0 +1,92 @@
+{
+  "gpu": "NVIDIA L4",
+  "torch": "2.8.0+cu128",
+  "shapes_from": "/data/workspace/ah_shapes.json",
+  "results": {
+    "adamw_bf16": {
+      "tensors": 537,
+      "params": 1620515968,
+      "step_ms": 168.08,
+      "step_wall_ms": 168.11,
+      "weights_plus_state_gb": 9.091,
+      "weights_plus_state_bytes_per_param": 6.024,
+      "with_grad_bytes_per_param": 8.024,
+      "peak_alloc_gb": 12.145
+    },
+    "lowmem_bf16": {
+      "tensors": 537,
+      "params": 1620515968,
+      "step_ms": 99.95,
+      "step_wall_ms": 99.98,
+      "weights_plus_state_gb": 9.184,
+      "weights_plus_state_bytes_per_param": 6.086,
+      "with_grad_bytes_per_param": 8.086,
+      "peak_alloc_gb": 12.237
+    },
+    "lowmem_bf16_1t": {
+      "tensors": 1,
+      "params": 1620515968,
+      "step_ms": 97.26,
+      "step_wall_ms": 97.3,
+      "weights_plus_state_gb": 9.15,
+      "weights_plus_state_bytes_per_param": 6.063,
+      "with_grad_bytes_per_param": 8.063,
+      "peak_alloc_gb": 15.187,
+      "note": "single-tensor bandwidth lower bound (not 980-tensor)"
+    },
+    "flashoptim_bf16": {
+      "tensors": 537,
+      "params": 1620515968,
+      "step_ms": 87.39,
+      "step_wall_ms": 87.42,
+      "weights_plus_state_gb": 7.768,
+      "weights_plus_state_bytes_per_param": 5.147,
+      "with_grad_bytes_per_param": 7.147,
+      "peak_alloc_gb": 10.822
+    },
+    "flashoptim_bf16_32b": {
+      "tensors": 537,
+      "params": 1620515968,
+      "step_ms": 101.56,
+      "step_wall_ms": 101.6,
+      "weights_plus_state_gb": 9.262,
+      "weights_plus_state_bytes_per_param": 6.137,
+      "with_grad_bytes_per_param": 8.137,
+      "peak_alloc_gb": 12.316
+    },
+    "bnb8bit_bf16": {
+      "tensors": 537,
+      "params": 1620515968,
+      "step_ms": 152.38,
+      "step_wall_ms": 152.42,
+      "weights_plus_state_gb": 6.105,
+      "weights_plus_state_bytes_per_param": 4.045,
+      "with_grad_bytes_per_param": 6.045,
+      "peak_alloc_gb": 9.158
+    },
+    "bnb8bit_fp32": {
+      "tensors": 537,
+      "params": 1620515968,
+      "step_ms": 157.86,
+      "step_wall_ms": 157.89,
+      "weights_plus_state_gb": 9.133,
+      "weights_plus_state_bytes_per_param": 6.051,
+      "with_grad_bytes_per_param": 10.051,
+      "peak_alloc_gb": 15.236
+    },
+    "lowmem_fp32": {
+      "tensors": 537,
+      "params": 1620515968,
+      "step_ms": 111.26,
+      "step_wall_ms": 111.3,
+      "weights_plus_state_gb": 9.183,
+      "weights_plus_state_bytes_per_param": 6.084,
+      "with_grad_bytes_per_param": 10.084,
+      "peak_alloc_gb": 15.286
+    },
+    "adamw_fp32": {
+      "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 22.03 GiB of which 5.12 MiB is free. Process 1 has 22.02 GiB memory in use. Of the allocated memory 21.48 GiB is allocated by PyTorch, and 339.02 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+    }
+  },
+  "triton": "3.4.0"
+}

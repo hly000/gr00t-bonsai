@@ -1,0 +1,18 @@
+name: Feature Request
+description: Propose a new optimizer option, benchmark suite, or data-layer feature
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Motivation
+      description: What bottleneck or workflow gap does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Design
+      description: Describe the expected CLI / API behavior and any trade-offs.
+    validations:
+      required: true

@@ -1,0 +1,96 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gr00t-bonsai"
+version = "0.1.0"
+description = "Fine-tune NVIDIA Isaac-GR00T N1.7 on a single 24 GB GPU — LowMemAdamW (about 7 bytes/param), online multi-noise flow matching, Lance streaming from S3/GCS, and Spot resume that restores the data order."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [{ name = "gr00t-bonsai contributors" }]
+keywords = [
+    "robotics",
+    "gr00t",
+    "vla",
+    "low-memory-optimizer",
+    "triton",
+    "24gb",
+    "flow-matching",
+    "lerobot",
+    "lancedb",
+    "spot-training",
+    "s3",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+# Core dependencies stay minimal so `LowMemAdamW`, `CpuShadowEMA`, and 24 GB local
+# fine-tuning install cleanly without requiring LanceDB prereleases.
+dependencies = [
+    "numpy>=1.24",
+    "torch>=2.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/hly000/gr00t-bonsai"
+Repository = "https://github.com/hly000/gr00t-bonsai"
+Issues = "https://github.com/hly000/gr00t-bonsai/issues"
+Benchmarks = "https://github.com/hly000/gr00t-bonsai/blob/main/docs/BENCHMARKS.md"
+
+[project.optional-dependencies]
+lance = [
+    "lerobot-lancedb>=0.3.0",
+    "lancedb>=0.42.0b26",
+    "pandas>=2.0",
+    "pyarrow>=15.0",
+]
+s3 = ["gr00t-bonsai[lance]", "boto3>=1.28"]
+gcs = ["gr00t-bonsai[lance]", "gcsfs>=2024.2"]
+cloud = ["gr00t-bonsai[s3,gcs]"]
+vision = ["transformers>=4.40"]
+plots = ["matplotlib>=3.7"]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8",
+    "moto[server]>=5.0",
+    "av>=12.0",
+]
+
+[project.scripts]
+gr00t-lance-convert = "gr00t_bonsai.convert:main_convert"
+gr00t-lance-attach = "gr00t_bonsai.convert:main_attach"
+gr00t-lance-curate = "gr00t_bonsai.curate:main_curate"
+gr00t-lance-vector-curate = "gr00t_bonsai.vector_curate:main_vector_curate"
+gr00t-spot-bench = "gr00t_bonsai.bench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# Lazy (PEP 562) re-exports: names are imported only for static type checkers.
+"src/gr00t_bonsai/__init__.py" = ["F401"]
+"src/gr00t_lancedb/__init__.py" = ["E402"]
+# Tests call pytest.importorskip("torch") before importing the package.
+"tests/*" = ["E402"]

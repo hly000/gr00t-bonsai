@@ -1,0 +1,1 @@
+{"mode":"lowmem24_b32","train_wall_s":1663,"global_batch_size":32,"grad_accum":1,"multi_noise":1,"optimizer":"lowmem","lowmem_comp":"int8","bf16_weights":1,"keep_norm_fp32":1,"fused_clip":1,"grad_ckpt_head":0,"ema_decay":0,"compile_head":0,"train_seed":100}

@@ -1,0 +1,392 @@
+{
+  "baseline": "results/l4_24g/a100_falsify_07/b0.json",
+  "margin": 0.02,
+  "comparisons": {
+    "b16_fp32": {
+      "paired": true,
+      "pairs": 100,
+      "unmatched_baseline": 0,
+      "unmatched_candidate": 0,
+      "baseline": {
+        "episodes": 100,
+        "successes": 75,
+        "success_rate": 0.75,
+        "ci95": [
+          0.657,
+          0.8245
+        ]
+      },
+      "candidate": {
+        "episodes": 100,
+        "successes": 36,
+        "success_rate": 0.36,
+        "ci95": [
+          0.2727,
+          0.4576
+        ]
+      },
+      "both_success": 30,
+      "candidate_only_success": 6,
+      "baseline_only_success": 45,
+      "both_fail": 19,
+      "diff": -0.39,
+      "diff_ci95": [
+        -0.5073,
+        -0.2727
+      ],
+      "diff_ci95_task_bootstrap": [
+        -0.49,
+        -0.29
+      ],
+      "mcnemar_p": 0.0,
+      "margin": 0.02,
+      "non_inferior_at_margin": false,
+      "per_task_diff": {
+        "libero_sim/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.1,
+        "libero_sim/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": -0.4,
+        "libero_sim/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": -0.4,
+        "libero_sim/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": -0.2,
+        "libero_sim/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.1,
+        "libero_sim/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": -0.6,
+        "libero_sim/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket": -0.6,
+        "libero_sim/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": -0.5,
+        "libero_sim/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": -0.7,
+        "libero_sim/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy": -0.7
+      }
+    },
+    "b16_k1_flash": {
+      "paired": false,
+      "why_unpaired": "per-episode seeds missing or evals not seeded",
+      "baseline": {
+        "episodes": 100,
+        "successes": 75,
+        "success_rate": 0.75
+      },
+      "candidate": {
+        "episodes": 100,
+        "successes": 38,
+        "success_rate": 0.38
+      },
+      "diff": -0.37,
+      "diff_ci95": [
+        -0.4861,
+        -0.2349
+      ],
+      "mcnemar_p": null,
+      "margin": 0.02,
+      "non_inferior_at_margin": false
+    },
+    "b16_lowmem": {
+      "paired": true,
+      "pairs": 100,
+      "unmatched_baseline": 0,
+      "unmatched_candidate": 0,
+      "baseline": {
+        "episodes": 100,
+        "successes": 75,
+        "success_rate": 0.75,
+        "ci95": [
+          0.657,
+          0.8245
+        ]
+      },
+      "candidate": {
+        "episodes": 100,
+        "successes": 46,
+        "success_rate": 0.46,
+        "ci95": [
+          0.3656,
+          0.5574
+        ]
+      },
+      "both_success": 36,
+      "candidate_only_success": 10,
+      "baseline_only_success": 39,
+      "both_fail": 15,
+      "diff": -0.29,
+      "diff_ci95": [
+        -0.4149,
+        -0.1651
+      ],
+      "diff_ci95_task_bootstrap": [
+        -0.4,
+        -0.18
+      ],
+      "mcnemar_p": 4e-05,
+      "margin": 0.02,
+      "non_inferior_at_margin": false,
+      "per_task_diff": {
+        "libero_sim/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": -0.3,
+        "libero_sim/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": -0.2,
+        "libero_sim/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": -0.3,
+        "libero_sim/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": -0.4,
+        "libero_sim/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.4,
+        "libero_sim/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": -0.2,
+        "libero_sim/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket": -0.6,
+        "libero_sim/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": -0.6,
+        "libero_sim/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": -0.4,
+        "libero_sim/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy": -0.3
+      }
+    },
+    "mn2_16x2": {
+      "paired": true,
+      "pairs": 100,
+      "unmatched_baseline": 0,
+      "unmatched_candidate": 0,
+      "baseline": {
+        "episodes": 100,
+        "successes": 75,
+        "success_rate": 0.75,
+        "ci95": [
+          0.657,
+          0.8245
+        ]
+      },
+      "candidate": {
+        "episodes": 100,
+        "successes": 61,
+        "success_rate": 0.61,
+        "ci95": [
+          0.512,
+          0.6998
+        ]
+      },
+      "both_success": 48,
+      "candidate_only_success": 13,
+      "baseline_only_success": 27,
+      "both_fail": 12,
+      "diff": -0.14,
+      "diff_ci95": [
+        -0.2609,
+        -0.0191
+      ],
+      "diff_ci95_task_bootstrap": [
+        -0.24,
+        -0.04
+      ],
+      "mcnemar_p": 0.03848,
+      "margin": 0.02,
+      "non_inferior_at_margin": false,
+      "per_task_diff": {
+        "libero_sim/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.1,
+        "libero_sim/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": -0.5,
+        "libero_sim/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": -0.5,
+        "libero_sim/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.2,
+        "libero_sim/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.4,
+        "libero_sim/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": -0.3,
+        "libero_sim/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket": 0.0,
+        "libero_sim/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": -0.4,
+        "libero_sim/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": -0.5,
+        "libero_sim/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy": 0.1
+      }
+    },
+    "lowmem24_b32_raw": {
+      "paired": true,
+      "pairs": 100,
+      "unmatched_baseline": 0,
+      "unmatched_candidate": 0,
+      "baseline": {
+        "episodes": 100,
+        "successes": 75,
+        "success_rate": 0.75,
+        "ci95": [
+          0.657,
+          0.8245
+        ]
+      },
+      "candidate": {
+        "episodes": 100,
+        "successes": 70,
+        "success_rate": 0.7,
+        "ci95": [
+          0.6042,
+          0.7811
+        ]
+      },
+      "both_success": 53,
+      "candidate_only_success": 17,
+      "baseline_only_success": 22,
+      "both_fail": 8,
+      "diff": -0.05,
+      "diff_ci95": [
+        -0.172,
+        0.072
+      ],
+      "diff_ci95_task_bootstrap": [
+        -0.17,
+        0.07
+      ],
+      "mcnemar_p": 0.5224,
+      "margin": 0.02,
+      "non_inferior_at_margin": false,
+      "per_task_diff": {
+        "libero_sim/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.1,
+        "libero_sim/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": -0.4,
+        "libero_sim/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": -0.1,
+        "libero_sim/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.0,
+        "libero_sim/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.3,
+        "libero_sim/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.0,
+        "libero_sim/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket": -0.1,
+        "libero_sim/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": -0.1,
+        "libero_sim/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": -0.2,
+        "libero_sim/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy": 0.0
+      }
+    },
+    "lowmem24_b32_ema": {
+      "paired": true,
+      "pairs": 100,
+      "unmatched_baseline": 0,
+      "unmatched_candidate": 0,
+      "baseline": {
+        "episodes": 100,
+        "successes": 75,
+        "success_rate": 0.75,
+        "ci95": [
+          0.657,
+          0.8245
+        ]
+      },
+      "candidate": {
+        "episodes": 100,
+        "successes": 69,
+        "success_rate": 0.69,
+        "ci95": [
+          0.5937,
+          0.7722
+        ]
+      },
+      "both_success": 56,
+      "candidate_only_success": 13,
+      "baseline_only_success": 19,
+      "both_fail": 12,
+      "diff": -0.06,
+      "diff_ci95": [
+        -0.1702,
+        0.0502
+      ],
+      "diff_ci95_task_bootstrap": [
+        -0.16,
+        0.04
+      ],
+      "mcnemar_p": 0.37709,
+      "margin": 0.02,
+      "non_inferior_at_margin": false,
+      "per_task_diff": {
+        "libero_sim/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.2,
+        "libero_sim/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": -0.1,
+        "libero_sim/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": -0.1,
+        "libero_sim/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": -0.4,
+        "libero_sim/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.4,
+        "libero_sim/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": -0.3,
+        "libero_sim/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket": -0.1,
+        "libero_sim/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.0,
+        "libero_sim/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": -0.2,
+        "libero_sim/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy": 0.0
+      }
+    },
+    "lowmem24_mn2_ga2_raw": {
+      "paired": true,
+      "pairs": 100,
+      "unmatched_baseline": 0,
+      "unmatched_candidate": 0,
+      "baseline": {
+        "episodes": 100,
+        "successes": 75,
+        "success_rate": 0.75,
+        "ci95": [
+          0.657,
+          0.8245
+        ]
+      },
+      "candidate": {
+        "episodes": 100,
+        "successes": 86,
+        "success_rate": 0.86,
+        "ci95": [
+          0.7786,
+          0.9147
+        ]
+      },
+      "both_success": 63,
+      "candidate_only_success": 23,
+      "baseline_only_success": 12,
+      "both_fail": 2,
+      "diff": 0.11,
+      "diff_ci95": [
+        -0.0039,
+        0.2239
+      ],
+      "diff_ci95_task_bootstrap": [
+        0.0,
+        0.22
+      ],
+      "mcnemar_p": 0.08953,
+      "margin": 0.02,
+      "non_inferior_at_margin": true,
+      "per_task_diff": {
+        "libero_sim/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.3,
+        "libero_sim/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": -0.1,
+        "libero_sim/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.0,
+        "libero_sim/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.4,
+        "libero_sim/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.5,
+        "libero_sim/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.1,
+        "libero_sim/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket": 0.0,
+        "libero_sim/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": -0.1,
+        "libero_sim/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.0,
+        "libero_sim/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy": 0.0
+      }
+    },
+    "lowmem24_mn2_ga2_ema": {
+      "paired": true,
+      "pairs": 100,
+      "unmatched_baseline": 0,
+      "unmatched_candidate": 0,
+      "baseline": {
+        "episodes": 100,
+        "successes": 75,
+        "success_rate": 0.75,
+        "ci95": [
+          0.657,
+          0.8245
+        ]
+      },
+      "candidate": {
+        "episodes": 100,
+        "successes": 86,
+        "success_rate": 0.86,
+        "ci95": [
+          0.7786,
+          0.9147
+        ]
+      },
+      "both_success": 67,
+      "candidate_only_success": 19,
+      "baseline_only_success": 8,
+      "both_fail": 6,
+      "diff": 0.11,
+      "diff_ci95": [
+        0.0105,
+        0.2095
+      ],
+      "diff_ci95_task_bootstrap": [
+        0.02,
+        0.2
+      ],
+      "mcnemar_p": 0.05224,
+      "margin": 0.02,
+      "non_inferior_at_margin": true,
+      "per_task_diff": {
+        "libero_sim/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.3,
+        "libero_sim/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.0,
+        "libero_sim/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.0,
+        "libero_sim/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.3,
+        "libero_sim/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.4,
+        "libero_sim/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.1,
+        "libero_sim/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket": -0.1,
+        "libero_sim/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": -0.1,
+        "libero_sim/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.1,
+        "libero_sim/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy": 0.1
+      }
+    }
+  }
+}
