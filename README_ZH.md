@@ -94,22 +94,16 @@ optimizer.zero_grad(set_to_none=True)
 
 直接从对象存储训练，不用先下载。Spot 实例被抢占后续训，读到的 batch 和不中断时相同（一次 80 步的测试里 50/50 个 batch 指纹一致；官方会给加载器重新播种）。这保证的是数据顺序，不是权重逐比特一致。
 
-数据层依赖两个还不在 PyPI 上的包：`lancedb>=0.42.0b26`（预发布版，只发布在 LanceDB 自己的软件源），以及 GitHub 上的 `lerobot-lancedb`（它在 PyPI 上的版本缺少本仓库用到的一个模块）。安装命令：
-
 ```bash
-pip install --pre --extra-index-url https://pypi.fury.io/lancedb/ \
-  "gr00t-bonsai[cloud]" "lerobot-lancedb[s3] @ git+https://github.com/lancedb/lerobot-lancedb.git"
+pip install gr00t-bonsai
+gr00t-bonsai-data-setup        # 安装并校验数据层，约 90 秒
 ```
 
-只运行 `pip install "gr00t-bonsai[cloud]"` 会装不上，因为那个 lancedb 预发布版不在 PyPI 上。
+需要第二条命令，是因为有两个依赖不在 PyPI 上，只运行 `pip install "gr00t-bonsai[cloud]"` 解析不出来：`lancedb>=0.42.0b26` 是预发布版，只发布在 LanceDB 自己的软件源；`lerobot-lancedb` 需要的是 GitHub 上比 PyPI 版本更新的提交。`gr00t-bonsai-data-setup --dry-run` 会打印它要执行的 pip 命令。
 
-从仓库安装、复现已发布实验用的完整依赖如下：
+从克隆的仓库安装时，先 `pip install -e .`，再运行同样的第二条命令。然后就可以用了，例如：
 
 ```bash
-uv pip install --prerelease=allow --extra-index-url https://pypi.fury.io/lancedb/ \
-  "git+https://github.com/lancedb/lerobot-lancedb.git#egg=lerobot-lancedb[s3]" \
-  "lerobot[dataset]>=0.7.0" "lancedb>=0.42.0b26" -e ".[cloud]"
-
 # 转换 GR00T v2.1 数据集（视频只引用、不复制）
 gr00t-lance-convert --src s3://my-bucket/my-v2-dataset --out s3://my-bucket/my-v2-lance --video-mode external
 ```
