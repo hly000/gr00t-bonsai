@@ -8,14 +8,15 @@ import sys
 
 import pytest
 
-from gr00t_bonsai._install_hints import DATA_LAYER_INSTALL, raise_for_missing_lerobot_lancedb
+from gr00t_bonsai import data_setup
+from gr00t_bonsai._install_hints import SETUP_COMMAND, raise_for_missing_lerobot_lancedb
 
 
 def test_hint_replaces_a_missing_lerobot_lancedb_module() -> None:
     original = ModuleNotFoundError("No module named 'lerobot_lancedb._source'", name="lerobot_lancedb._source")
     with pytest.raises(ModuleNotFoundError) as info:
         raise_for_missing_lerobot_lancedb(original)
-    assert DATA_LAYER_INSTALL in str(info.value)
+    assert SETUP_COMMAND in str(info.value)
     assert info.value.name == "lerobot_lancedb._source"
     assert info.value.__cause__ is original
 
@@ -33,5 +34,68 @@ def test_data_layer_import_shows_the_install_command(module: str, monkeypatch: p
     for name in [m for m in sys.modules if m in ("gr00t_bonsai.convert", "gr00t_bonsai.curate", "gr00t_bonsai.vector_curate")]:
         monkeypatch.delitem(sys.modules, name)
     monkeypatch.setitem(sys.modules, "lerobot_lancedb._source", None)  # as if lerobot-lancedb were the PyPI 0.3.1
-    with pytest.raises(ModuleNotFoundError, match="git\\+https://github.com/lancedb/lerobot-lancedb.git"):
+    with pytest.raises(ModuleNotFoundError, match=SETUP_COMMAND):
         importlib.import_module(module)
+
+
+@pytest.fixture
+def fake_pip(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(data_setup, "_installer", lambda: (["python", "-m", "pip", "install"], "--pre"))
+
+
+def test_setup_commands_use_the_lancedb_index_and_a_pinned_lerobot_lancedb(fake_pip: None) -> None:
+    everything, replace = data_setup.install_commands()
+    assert data_setup.LANCEDB_INDEX in everything
+    assert any(part.startswith("lancedb>=0.42") for part in everything)
+    assert not any(part.startswith("gr00t-bonsai") for part in everything)  # never reinstalls itself
+    pinned = f"@{data_setup.LEROBOT_LANCEDB_COMMIT}"
+    assert everything[-1].endswith(pinned) and replace[-1].endswith(pinned)
+    # PyPI and GitHub builds of lerobot-lancedb share a version number, so the second step must force it.
+    assert "--force-reinstall" in replace and "--no-deps" in replace
+
+
+def test_dry_run_prints_commands_and_installs_nothing(
+    fake_pip: None, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(data_setup.subprocess, "run", lambda *a, **k: pytest.fail("dry run must not run anything"))
+    assert data_setup.main(["--dry-run"]) == 0
+    out = capsys.readouterr().out
+    assert out.count("+ ") == 2 and "lerobot-lancedb" in out
+
+
+def test_check_reports_the_pypi_build_of_lerobot_lancedb(capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(data_setup.metadata, "version", lambda name: "0.41.0")
+    monkeypatch.setattr(data_setup.importlib.util, "find_spec", lambda name: None)
+    assert data_setup.main(["--check"]) == 1
+    out = capsys.readouterr().out
+    assert "lancedb 0.41.0 is older" in out and "lerobot_lancedb._source is missing" in out
+
+
+def test_uv_is_used_when_the_environment_has_no_pip(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(data_setup.importlib.util, "find_spec", lambda name: None)
+    monkeypatch.setattr(data_setup.shutil, "which", lambda name: "/usr/bin/uv")
+    base, pre = data_setup._installer()
+    assert base[:3] == ["/usr/bin/uv", "pip", "install"] and "--python" in base and pre == "--prerelease=allow"
+
+
+def test_cli_prints_one_line_when_the_data_layer_is_missing(capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch) -> None:
+    from gr00t_bonsai import _cli
+
+    def missing(name: str):
+        raise ModuleNotFoundError("No module named 'lancedb'", name="lancedb")
+
+    monkeypatch.setattr(_cli.importlib, "import_module", missing)
+    assert _cli.convert() == 1
+    err = capsys.readouterr().err
+    assert SETUP_COMMAND in err and "Traceback" not in err
+
+
+def test_cli_does_not_hide_unrelated_import_errors(monkeypatch: pytest.MonkeyPatch) -> None:
+    from gr00t_bonsai import _cli
+
+    def missing(name: str):
+        raise ModuleNotFoundError("No module named 'somethingelse'", name="somethingelse")
+
+    monkeypatch.setattr(_cli.importlib, "import_module", missing)
+    with pytest.raises(ModuleNotFoundError):
+        _cli.curate()

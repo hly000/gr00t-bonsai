@@ -94,22 +94,16 @@ optimizer.zero_grad(set_to_none=True)
 
 Train from object storage with no download first. After a Spot preemption, the resumed run reads the same batches the uninterrupted run would have (50/50 batch fingerprints matched in one 80-step test; stock reseeds its loader). This is a guarantee about data order, not about bit-identical weights.
 
-The data layer needs two packages that are not on PyPI yet: `lancedb>=0.42.0b26`, a prerelease published on LanceDB's own package index, and the GitHub version of `lerobot-lancedb`, whose PyPI release lacks a module this code uses. Install it with:
-
 ```bash
-pip install --pre --extra-index-url https://pypi.fury.io/lancedb/ \
-  "gr00t-bonsai[cloud]" "lerobot-lancedb[s3] @ git+https://github.com/lancedb/lerobot-lancedb.git"
+pip install gr00t-bonsai
+gr00t-bonsai-data-setup        # installs and verifies the data layer, about 90 seconds
 ```
 
-`pip install "gr00t-bonsai[cloud]"` on its own cannot resolve: the lancedb prerelease is not on PyPI.
+The second command exists because two requirements are not on PyPI, so `pip install "gr00t-bonsai[cloud]"` alone cannot resolve them: `lancedb>=0.42.0b26` is a prerelease on LanceDB's own package index, and `lerobot-lancedb` is needed at a GitHub commit newer than its PyPI release. `gr00t-bonsai-data-setup --dry-run` prints the pip commands it runs.
 
-From a clone, the full stack used in the published runs is:
+From a clone, `pip install -e .` and the same second command. Then, for example:
 
 ```bash
-uv pip install --prerelease=allow --extra-index-url https://pypi.fury.io/lancedb/ \
-  "git+https://github.com/lancedb/lerobot-lancedb.git#egg=lerobot-lancedb[s3]" \
-  "lerobot[dataset]>=0.7.0" "lancedb>=0.42.0b26" -e ".[cloud]"
-
 # convert a GR00T v2.1 dataset (videos are referenced, not copied)
 gr00t-lance-convert --src s3://my-bucket/my-v2-dataset --out s3://my-bucket/my-v2-lance --video-mode external
 ```

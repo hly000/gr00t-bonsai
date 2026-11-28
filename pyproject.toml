@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gr00t-bonsai"
-version = "0.1.1"
+version = "0.1.2"
 description = "Fine-tune NVIDIA Isaac-GR00T N1.7 on a single 24 GB GPU — LowMemAdamW (about 7 bytes/param), online multi-noise flow matching, Lance streaming from S3/GCS, and Spot resume that restores the data order."
 readme = "README.md"
 license = { text = "Apache-2.0" }
@@ -71,11 +71,12 @@ dev = [
 ]
 
 [project.scripts]
-gr00t-lance-convert = "gr00t_bonsai.convert:main_convert"
-gr00t-lance-attach = "gr00t_bonsai.convert:main_attach"
-gr00t-lance-curate = "gr00t_bonsai.curate:main_curate"
-gr00t-lance-vector-curate = "gr00t_bonsai.vector_curate:main_vector_curate"
+gr00t-lance-convert = "gr00t_bonsai._cli:convert"
+gr00t-lance-attach = "gr00t_bonsai._cli:attach"
+gr00t-lance-curate = "gr00t_bonsai._cli:curate"
+gr00t-lance-vector-curate = "gr00t_bonsai._cli:vector_curate"
 gr00t-spot-bench = "gr00t_bonsai.bench.cli:main"
+gr00t-bonsai-data-setup = "gr00t_bonsai.data_setup:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

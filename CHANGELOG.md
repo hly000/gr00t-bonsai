@@ -4,6 +4,15 @@ All notable changes to `gr00t-bonsai` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.2] - 2026-11-28
+
+### Added
+- `gr00t-bonsai-data-setup`: one command that installs and verifies the data layer (`--check` only verifies, `--dry-run` prints the pip commands). It adds LanceDB's package index for `lancedb>=0.42.0b26` and installs `lerobot-lancedb` at a pinned GitHub commit, replacing the PyPI build if one is present. Package metadata can name neither an extra index nor a git URL, so the extras alone cannot do this.
+
+### Changed
+- The README and FAQ install the data layer with `pip install gr00t-bonsai` followed by `gr00t-bonsai-data-setup`, instead of a long pip command.
+- The `gr00t-lance-*` tools print one line naming that command when the data layer is missing, instead of a traceback.
+
 ## [0.1.1] - 2026-11-28
 
 ### Fixed
