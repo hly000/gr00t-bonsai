@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gr00t-bonsai"
-version = "0.1.2"
+version = "0.1.3"
 description = "Fine-tune NVIDIA Isaac-GR00T N1.7 on a single 24 GB GPU — LowMemAdamW (about 7 bytes/param), online multi-noise flow matching, Lance streaming from S3/GCS, and Spot resume that restores the data order."
 readme = "README.md"
 license = { text = "Apache-2.0" }

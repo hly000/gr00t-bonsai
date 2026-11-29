@@ -11,6 +11,12 @@ Two of the data layer's requirements are not on PyPI: that lancedb prerelease is
 **A `gr00t-lance-*` tool says the data layer is not set up, or fails with `No module named 'lerobot_lancedb._source'`.**
 Run `gr00t-bonsai-data-setup`. `gr00t-bonsai-data-setup --check` reports what is missing without installing anything.
 
+**After installing the data layer, Isaac-GR00T fails with `huggingface-hub>=0.34.0,<1.0 is required`.**
+The full data-layer install was run inside Isaac-GR00T's environment (0.1.2 did this). lerobot requires a newer `huggingface-hub` and `numpy` than GR00T pins. Restore the environment with `uv sync --python 3.12`, upgrade to 0.1.3 or later and run `gr00t-bonsai-data-setup` again: it detects Isaac-GR00T and adds its packages without dependencies.
+
+**`uv sync` in Isaac-GR00T fails with `Invalid zip file structure` on a `torchcodec` wheel.**
+The repository was cloned without `git-lfs`, so the wheel is a pointer file. Install `git-lfs`, run `git lfs pull`, then `uv sync` again.
+
 **Training stops at startup with a 401/403 from Hugging Face.**
 GR00T N1.7 loads `nvidia/Cosmos-Reason2-2B`, which is gated. Accept its terms on the Hub and log in (`huggingface-cli login`) on the training machine.
 

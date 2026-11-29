@@ -30,7 +30,8 @@ def test_other_missing_modules_are_re_raised_unchanged() -> None:
 
 @pytest.mark.parametrize("module", ["gr00t_bonsai.convert", "gr00t_bonsai.curate", "gr00t_bonsai.vector_curate"])
 def test_data_layer_import_shows_the_install_command(module: str, monkeypatch: pytest.MonkeyPatch) -> None:
-    pytest.importorskip("lerobot_lancedb")
+    # ImportError too: inside an Isaac-GR00T environment lerobot_lancedb is installed but only its reader path imports.
+    pytest.importorskip("lerobot_lancedb", exc_type=ImportError)
     for name in [m for m in sys.modules if m in ("gr00t_bonsai.convert", "gr00t_bonsai.curate", "gr00t_bonsai.vector_curate")]:
         monkeypatch.delitem(sys.modules, name)
     monkeypatch.setitem(sys.modules, "lerobot_lancedb._source", None)  # as if lerobot-lancedb were the PyPI 0.3.1
@@ -121,3 +122,18 @@ def test_gr00t_mode_is_detected_from_the_installed_distribution(monkeypatch: pyt
 
     monkeypatch.setattr(data_setup.metadata, "version", missing)
     assert not data_setup.in_gr00t_env()
+
+
+def test_cli_explains_itself_inside_a_gr00t_environment(capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch) -> None:
+    from gr00t_bonsai import _cli
+
+    def broken(name: str):
+        raise ImportError("cannot import name 'httpx' from 'huggingface_hub.utils'")
+
+    monkeypatch.setattr(_cli.importlib, "import_module", broken)
+    monkeypatch.setattr(data_setup, "in_gr00t_env", lambda: True)
+    assert _cli.convert() == 1
+    assert "separate environment" in capsys.readouterr().err
+    monkeypatch.setattr(data_setup, "in_gr00t_env", lambda: False)
+    with pytest.raises(ImportError):
+        _cli.convert()

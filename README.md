@@ -50,11 +50,28 @@ python examples/standalone_lowmem_adamw.py    # the optimizer on a toy model, CP
 
 ## Fine-tune GR00T on 24 GB
 
-Needs one 24 GB NVIDIA GPU and [Isaac-GR00T](https://github.com/NVIDIA/Isaac-GR00T) checked out at `$GR00T_ROOT` ([full requirements](https://github.com/hly000/gr00t-bonsai/blob/main/docs/LIMITATIONS.md#requirements)). It trains what upstream trains by default: the projector and DiT action head (1.62B parameters), with the VLM frozen.
+Needs one 24 GB NVIDIA GPU, `git-lfs`, `ffmpeg`, [uv](https://docs.astral.sh/uv/), and a Hugging Face login that has accepted the terms of the gated `nvidia/Cosmos-Reason2-2B` ([full requirements](https://github.com/hly000/gr00t-bonsai/blob/main/docs/LIMITATIONS.md#requirements)). It trains what upstream trains by default: the projector and DiT action head (1.62B parameters), with the VLM frozen.
 
 ```bash
-MODE=lowmem24_b32 EMA_DECAY=0 MAX_STEPS=3000 TRAIN_SEED=42 N_EPISODES=10 \
-  DATASET=/data/datasets/libero_10_lance bash scripts/run_online_turbo.sh
+# 1. Isaac-GR00T, installed its own way (checked at commit 708617f)
+git clone https://github.com/NVIDIA/Isaac-GR00T && cd Isaac-GR00T && git lfs pull
+uv sync --python 3.12
+
+# 2. this repository, into the same environment
+git clone https://github.com/hly000/gr00t-bonsai ../gr00t-bonsai
+uv pip install -e ../gr00t-bonsai
+.venv/bin/gr00t-bonsai-data-setup     # detects Isaac-GR00T and leaves its packages unchanged
+
+# 3. a dataset: LIBERO-10 in the LeRobot v2.1 format upstream uses
+.venv/bin/hf download --repo-type dataset IPEC-COMMUNITY/libero_10_no_noops_1.0.0_lerobot \
+  --local-dir examples/LIBERO/libero_10_no_noops_1.0.0_lerobot
+cp examples/LIBERO/modality.json examples/LIBERO/libero_10_no_noops_1.0.0_lerobot/meta/
+
+# 4. train
+export GR00T_ROOT=$PWD
+cd ../gr00t-bonsai
+MODE=lowmem24_b32 BACKEND=native EVAL=0 EMA_DECAY=0 MAX_STEPS=3000 TRAIN_SEED=42 OUT_ROOT=$PWD/runs \
+  DATASET=$GR00T_ROOT/examples/LIBERO/libero_10_no_noops_1.0.0_lerobot bash scripts/run_online_turbo.sh
 ```
 
 | `MODE` | Frames × noise draws | Peak memory (RTX 4090) | 3,000 steps take | LIBERO-10, 3 seeds |
@@ -62,7 +79,11 @@ MODE=lowmem24_b32 EMA_DECAY=0 MAX_STEPS=3000 TRAIN_SEED=42 N_EPISODES=10 \
 | `lowmem24_b32` | 32 × 1 | 18.2 GB | 28 min | 72.0 % |
 | `lowmem24_mn2_ga2` | 16 × 2, accumulated twice | 20.6 GB | 32 min | 83.7 % |
 
-The script checks the kernel, runs a 5-step smoke test, trains, then runs the seeded LIBERO-10 evaluation. The checkpoint loads in upstream `run_gr00t_server.py`. It reads a Lance dataset by default, which needs the install in [the data section](#stream-from-s3-or-gcs-resume-in-the-same-data-order). The Isaac-GR00T commit used for these runs was not recorded, and the launcher patches upstream at run time, so a newer upstream may need fixes.
+The script checks the kernel, runs a 5-step smoke test, then trains; the checkpoint loads in upstream `run_gr00t_server.py`. These steps were run as written on a rented RTX 4090 for 20 steps (peak 18.2 GB).
+
+- `BACKEND=native` reads the LeRobot v2.1 directory with upstream's loader. The published runs used `BACKEND=lance` on a converted dataset, which trains the same way ([data section](#stream-from-s3-or-gcs-resume-in-the-same-data-order)).
+- `EVAL=0` skips the LIBERO evaluation, which needs upstream's simulator environment (`gr00t/eval/sim/LIBERO/setup_libero.sh`). With it installed, drop `EVAL=0` and add `N_EPISODES=10` for the 100-episode protocol.
+- The launcher patches upstream at run time, so a newer Isaac-GR00T may need fixes.
 
 One 20,000-step run reached 90/100. NVIDIA's released LIBERO checkpoint scored 85 on the same evaluator and 91 and 93 on an A100, so read this as in the same range, not as a win: it is one seed with no 20,000-step stock baseline.
 
@@ -101,7 +122,7 @@ gr00t-bonsai-data-setup        # installs and verifies the data layer, about 90 
 
 The second command exists because two requirements are not on PyPI, so `pip install "gr00t-bonsai[cloud]"` alone cannot resolve them: `lancedb>=0.42.0b26` is a prerelease on LanceDB's own package index, and `lerobot-lancedb` is needed at a GitHub commit newer than its PyPI release. `gr00t-bonsai-data-setup --dry-run` prints the pip commands it runs.
 
-From a clone, `pip install -e .` and the same second command. Then, for example:
+Run the conversion tools from an environment like this one, not from inside Isaac-GR00T's: lerobot needs a newer `huggingface-hub` and `numpy` than GR00T pins. Inside Isaac-GR00T's environment the same command installs only what training from Lance needs.
 
 ```bash
 # convert a GR00T v2.1 dataset (videos are referenced, not copied)
