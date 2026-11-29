@@ -50,11 +50,28 @@ python examples/standalone_lowmem_adamw.py    # 在玩具模型上跑优化器�
 
 ## 在 24 GB 显卡上微调 GR00T
 
-需要一张 24 GB 的 NVIDIA 显卡，并把 [Isaac-GR00T](https://github.com/NVIDIA/Isaac-GR00T) 检出到 `$GR00T_ROOT`（[完整环境要求](https://github.com/hly000/gr00t-bonsai/blob/main/docs/LIMITATIONS_ZH.md#环境要求)）。训练的部分和官方默认一致：projector 和 DiT Action Head（1.62B 参数），VLM 冻结。
+需要一张 24 GB 的 NVIDIA 显卡、`git-lfs`、`ffmpeg`、[uv](https://docs.astral.sh/uv/)，以及一个已同意受限模型 `nvidia/Cosmos-Reason2-2B` 条款的 Hugging Face 登录（[完整环境要求](https://github.com/hly000/gr00t-bonsai/blob/main/docs/LIMITATIONS_ZH.md#环境要求)）。训练的部分和官方默认一致：projector 和 DiT Action Head（1.62B 参数），VLM 冻结。
 
 ```bash
-MODE=lowmem24_b32 EMA_DECAY=0 MAX_STEPS=3000 TRAIN_SEED=42 N_EPISODES=10 \
-  DATASET=/data/datasets/libero_10_lance bash scripts/run_online_turbo.sh
+# 1. 按官方的方式安装 Isaac-GR00T（在提交 708617f 上验证过）
+git clone https://github.com/NVIDIA/Isaac-GR00T && cd Isaac-GR00T && git lfs pull
+uv sync --python 3.12
+
+# 2. 把本仓库装进同一个环境
+git clone https://github.com/hly000/gr00t-bonsai ../gr00t-bonsai
+uv pip install -e ../gr00t-bonsai
+.venv/bin/gr00t-bonsai-data-setup     # 会识别出 Isaac-GR00T，不改动它自带的包
+
+# 3. 数据集：官方使用的 LeRobot v2.1 格式的 LIBERO-10
+.venv/bin/hf download --repo-type dataset IPEC-COMMUNITY/libero_10_no_noops_1.0.0_lerobot \
+  --local-dir examples/LIBERO/libero_10_no_noops_1.0.0_lerobot
+cp examples/LIBERO/modality.json examples/LIBERO/libero_10_no_noops_1.0.0_lerobot/meta/
+
+# 4. 训练
+export GR00T_ROOT=$PWD
+cd ../gr00t-bonsai
+MODE=lowmem24_b32 BACKEND=native EVAL=0 EMA_DECAY=0 MAX_STEPS=3000 TRAIN_SEED=42 OUT_ROOT=$PWD/runs \
+  DATASET=$GR00T_ROOT/examples/LIBERO/libero_10_no_noops_1.0.0_lerobot bash scripts/run_online_turbo.sh
 ```
 
 | `MODE` | 帧数 × 噪声采样数 | 峰值显存（RTX 4090） | 3,000 步耗时 | LIBERO-10，3 个种子 |
@@ -62,7 +79,11 @@ MODE=lowmem24_b32 EMA_DECAY=0 MAX_STEPS=3000 TRAIN_SEED=42 N_EPISODES=10 \
 | `lowmem24_b32` | 32 × 1 | 18.2 GB | 28 分钟 | 72.0 % |
 | `lowmem24_mn2_ga2` | 16 × 2，累积两次 | 20.6 GB | 32 分钟 | 83.7 % |
 
-脚本依次检查内核、跑 5 步冒烟测试、训练，最后跑固定种子的 LIBERO-10 评测。导出的 checkpoint 可被官方 `run_gr00t_server.py` 加载。脚本默认读 Lance 数据集，需要先按[数据一节](#从-s3-或-gcs-流式读取续训时数据顺序不变)安装。这些实验用的 Isaac-GR00T 具体提交没有记录，而启动脚本是在运行时给官方代码打补丁，所以官方更新后可能需要修。
+脚本依次检查内核、跑 5 步冒烟测试、训练；导出的 checkpoint 可被官方 `run_gr00t_server.py` 加载。以上步骤在一台租来的 RTX 4090 上原样跑过 20 步（峰值 18.2 GB）。
+
+- `BACKEND=native` 用官方的加载器读 LeRobot v2.1 目录。已发布的实验用的是 `BACKEND=lance` 加转换后的数据集，训练方式相同（见[数据一节](#从-s3-或-gcs-流式读取续训时数据顺序不变)）。
+- `EVAL=0` 跳过 LIBERO 评测，评测需要官方的仿真环境（`gr00t/eval/sim/LIBERO/setup_libero.sh`）。装好后去掉 `EVAL=0`、加上 `N_EPISODES=10`，就是 100 回合的评测。
+- 启动脚本是在运行时给官方代码打补丁，所以 Isaac-GR00T 更新后可能需要修。
 
 有一次 20,000 步的训练得到 90/100。NVIDIA 发布的 LIBERO 权重在同一台评测机上是 85，在 A100 上是 91 和 93。所以这应读作同一水平，不是胜出：只有一个种子，也没有 20,000 步的官方对照。
 
@@ -101,7 +122,7 @@ gr00t-bonsai-data-setup        # 安装并校验数据层，约 90 秒
 
 需要第二条命令，是因为有两个依赖不在 PyPI 上，只运行 `pip install "gr00t-bonsai[cloud]"` 解析不出来：`lancedb>=0.42.0b26` 是预发布版，只发布在 LanceDB 自己的软件源；`lerobot-lancedb` 需要的是 GitHub 上比 PyPI 版本更新的提交。`gr00t-bonsai-data-setup --dry-run` 会打印它要执行的 pip 命令。
 
-从克隆的仓库安装时，先 `pip install -e .`，再运行同样的第二条命令。然后就可以用了，例如：
+转换工具要在这样一个单独的环境里运行，不要在 Isaac-GR00T 的环境里运行：lerobot 需要的 `huggingface-hub` 和 `numpy` 比 GR00T 固定的版本新。在 Isaac-GR00T 的环境里，同一条命令只会安装从 Lance 训练所需的包。
 
 ```bash
 # 转换 GR00T v2.1 数据集（视频只引用、不复制）

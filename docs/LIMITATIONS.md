@@ -49,7 +49,8 @@ It is not the right tool when:
 - **`K=2` is bundled with stratified timestep sampling.** `run_online_turbo.sh` sets `GR00T_TURBO_STRATIFIED=1`, and no run separates the two.
 - **Memory figures are 30-step probes in GiB.** They are the device-wide `nvidia-smi` reading divided by 1,024, not a peak over a full 3,000-step run.
 - **"Stock" runs went through this repo's launcher.** They use upstream's trainer, fp32 AdamW and batch 32 (the `examples/finetune.sh` default), started with `MODE=stock` on the same Lance dataset. The seed-42 stock run and the L4 probes were produced with an earlier revision than the RTX 4090 runs.
-- **The Isaac-GR00T commit used on the GPU machines was not recorded.** The launcher patches upstream internals at run time, so a newer upstream may break it.
+- **Checked against one Isaac-GR00T commit, `708617f`.** The launcher patches upstream internals at run time, so a newer upstream may break it.
+- **The data layer and Isaac-GR00T cannot share a normally resolved environment.** lerobot requires `huggingface-hub>=1.31` and `numpy>=2`; GR00T's `transformers` requires `huggingface-hub<1.0`. Training from Lance works with the pinned no-dependency install that `gr00t-bonsai-data-setup` does there, but the conversion and curation tools need their own environment.
 - **Evaluations are 100 episodes (10 per task).** LIBERO results are usually reported over 500 (50 per task), so these numbers are not directly comparable to published tables.
 - **Very small updates are still dropped.** The int8 compensation rounds to nearest, so an update below about 1/508 of a bf16 ULP is lost, as in FlashOptim.
 - **The Triton kernel is not exercised in CI.** CI runs on CPU; the Triton-vs-CPU parity test runs only on a CUDA machine.

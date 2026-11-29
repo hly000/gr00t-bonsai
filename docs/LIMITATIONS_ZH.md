@@ -48,7 +48,8 @@ CPU 测试环境的固定版本见 [`requirements/ci-standalone.txt`](../require
 - **`K=2` 和分层时间步采样绑在一起。** `run_online_turbo.sh` 设了 `GR00T_TURBO_STRATIFIED=1`，没有实验把两者分开。
 - **显存数字是 30 步探针，单位 GiB。** 取的是 `nvidia-smi` 的整卡读数除以 1,024，不是完整 3,000 步训练的峰值。
 - **“官方”组是通过本仓库的启动脚本跑的。** 用的是官方训练器、fp32 AdamW 和 batch 32（`examples/finetune.sh` 的默认值），以 `MODE=stock` 在同一份 Lance 数据集上启动。种子 42 的官方组和 L4 探针用的代码版本早于 RTX 4090 那批实验。
-- **GPU 机器上用的 Isaac-GR00T 提交没有记录。** 启动脚本在运行时给官方内部代码打补丁，所以官方更新后可能跑不通。
+- **只在 Isaac-GR00T 的一个提交 `708617f` 上验证过。** 启动脚本在运行时给官方内部代码打补丁，所以官方更新后可能跑不通。
+- **数据层和 Isaac-GR00T 不能共用一个按正常方式解析的环境。** lerobot 要求 `huggingface-hub>=1.31` 和 `numpy>=2`，而 GR00T 的 `transformers` 要求 `huggingface-hub<1.0`。在 GR00T 环境里，`gr00t-bonsai-data-setup` 用固定版本、不带依赖的方式安装后可以从 Lance 训练，但转换和清洗工具需要单独的环境。
 - **评测是 100 个回合（每任务 10 个）。** LIBERO 通常按 500 个回合（每任务 50 个）报告，所以这些数字不能直接和已发表的表格比。
 - **极小的更新仍会丢。** int8 补偿用的是就近舍入，小于约 1/508 个 bf16 ULP 的更新会丢掉，和 FlashOptim 一样。
 - **CI 不跑 Triton 内核。** CI 只有 CPU；Triton 与 CPU 实现的对拍测试只在有 CUDA 的机器上跑。

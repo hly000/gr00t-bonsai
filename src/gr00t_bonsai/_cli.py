@@ -22,6 +22,16 @@ def _run(module: str, function: str) -> int:
         print(f"The gr00t-bonsai data layer is not set up in this environment ({exc.name} is missing).", file=sys.stderr)
         print(f"Run:  {SETUP_COMMAND}", file=sys.stderr)
         return 1
+    except ImportError as exc:
+        from .data_setup import in_gr00t_env
+
+        if not in_gr00t_env():
+            raise
+        # lerobot needs a newer huggingface-hub and numpy than Isaac-GR00T pins, so only the
+        # reader used for training works here.
+        print(f"This tool does not run inside an Isaac-GR00T environment ({exc}).", file=sys.stderr)
+        print(f"Use a separate environment:  pip install gr00t-bonsai && {SETUP_COMMAND}", file=sys.stderr)
+        return 1
     return entry() or 0
 
 

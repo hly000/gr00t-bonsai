@@ -4,6 +4,19 @@ All notable changes to `gr00t-bonsai` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.3] - 2026-11-29
+
+Found by running the README on a rented RTX 4090 from a clean machine.
+
+### Fixed
+- `gr00t-bonsai-data-setup` broke an Isaac-GR00T environment: lerobot's requirements upgraded `huggingface-hub` to 2.x and `numpy` to 2.x, after which GR00T's `transformers` no longer imported. Inside an Isaac-GR00T environment the command now adds a fixed list of packages with `--no-deps` (the set the published runs used) and changes nothing GR00T installed. `--gr00t` and `--standalone` force a mode.
+- `scripts/run_online_turbo.sh` stopped at its first gate with `No module named pytest` in a fresh Isaac-GR00T environment. The setup command installs it.
+- The data-layer check no longer imports `lerobot_lancedb`, which fails inside an Isaac-GR00T environment for reasons unrelated to training.
+
+### Changed
+- The README's fine-tuning section is a complete sequence from `git clone` to training, run as written on an RTX 4090 for 20 steps with both `BACKEND=native` and `BACKEND=lance` (peak 18.2 GB each). It names the Isaac-GR00T commit it was checked against, and says that dataset conversion needs a separate environment and that evaluation needs upstream's LIBERO simulator setup.
+- The conversion tools say so when they are started inside an Isaac-GR00T environment.
+
 ## [0.1.2] - 2026-11-28
 
 ### Added
